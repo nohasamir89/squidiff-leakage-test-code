@@ -1,4 +1,8 @@
-# Extended Data Fig. 5: all 42 contexts of Fig. 5a, and the interactive page
+# Extended Data Fig. 3: all 42 contexts of Fig. 5a, and the interactive page
+
+This is Extended Data Fig. 3 of the manuscript. It was called Extended Data Fig. 5 while it was made; the file
+names (`ed5_...`) and the headers of the scripts keep that working number, because the job records hold the
+checksums of the scripts as they were run.
 
 Fig. 5a of the manuscript shows, for one cell line at one dose (HCT15, 50 nM), what the published discrimination
 score compares. This folder holds the same analysis for every cell line and dose of compound split 1 (42 contexts),
