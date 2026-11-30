@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Rank Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column; a control bar picks the cell line and dose, then four equal heatmap cards in a wrapping grid. */
+:root {
+  --bg: #f7f6f2; --panel: #ffffff; --fg: #1d1c1a; --muted: #5d5b55; --line: #dcdad2;
+  --accent: #7a3e9d; --blank: #ffffff; --ink: #0b0b0b; --track: #ebe9e2;
+  --own-dup: #3a3936; --own-recipe: #7a3e9d; --own-base: #b23a48; --own-ctrl: #c06c84;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: Inter, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171615; --panel: #211f1e; --fg: #ecebe6; --muted: #a9a69d; --line: #3a3835;
+  --accent: #c39be0; --blank: #6b6862; --ink: #f4f3ee; --track: #33312e;
+  --own-dup: #d9d7cf; --own-recipe: #c39be0; --own-base: #e8808c; --own-ctrl: #e3a3b5; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #171615; --panel: #211f1e; --fg: #ecebe6; --muted: #a9a69d; --line: #3a3835;
+  --accent: #c39be0; --blank: #6b6862; --ink: #f4f3ee; --track: #33312e;
+  --own-dup: #d9d7cf; --own-recipe: #c39be0; --own-base: #e8808c; --own-ctrl: #e3a3b5; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-family: var(--display); font-size: 1.55rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 68ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); }
+select, button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+button { cursor: pointer; }
+select:focus-visible, button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: flex; gap: 6px; }
+.seg button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h2 { font-family: var(--display); font-size: 1rem; font-weight: 600; margin: 0; min-height: 3em; }
+canvas { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--line); image-rendering: pixelated; cursor: crosshair; max-width: 100%; }
+.nums { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; align-items: center; font-size: .82rem; }
+.nums .v { font-variant-numeric: tabular-nums; font-weight: 500; }
+.track { position: relative; height: 10px; background: var(--track); border-radius: 5px; }
+.track::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px dashed var(--muted); }
+.dot { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--muted); }
+.dot.own { width: 12px; height: 12px; }
+.seeds { font-size: .78rem; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.tip { font-size: .88rem; min-height: 4.6em; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0; }
+.tip b { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: .82rem; color: var(--muted); }
+.ramp { width: 160px; height: 10px; border-radius: 2px; }
+.sw { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--line); }
+.note { font-size: .82rem; color: var(--muted); max-width: 78ch; margin: 0; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <h1>Plate Rank Explorer</h1>
+  <p class="lede">What the published discrimination score compares on Tahoe-100M, in each of the 42 cell line and dose
+    contexts of split 1. Each square ranks one candidate's measured change against one prediction. Pick a context, then
+    hover or tap a square.</p>
+
+  <div class="bar">
+    <label class="field" for="line">Cell line
+      <select id="line"></select></label>
+    <div class="field">Dose
+      <div class="seg" id="dose" role="group" aria-label="Dose"></div></div>
+    <button id="prev" type="button">Previous</button>
+    <button id="next" type="button">Next</button>
+  </div>
+  <p class="meta" id="meta">Loading the data…</p>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="tip" id="tip" aria-live="polite">Hover or tap a square to see the two conditions and the rank.</p>
+
+  <div class="legend">
+    <span>Rank among the row's candidates: 0</span><span class="ramp" id="ramp"></span><span>1 (most similar)</span>
+    <span><span class="sw" style="background:var(--blank)"></span>Same compound (not a candidate)</span>
+    <span><span class="sw" style="border:2px solid var(--ink)"></span>Same plate</span>
+  </div>
+  <p class="note">Rows are predictions and columns are measured changes, both ordered by plate, then compound. The
+    diagonal is each condition's own score. Under each matrix: the mean rank of the own condition, of the other
+    compounds on its plate (all same-plate pairs pooled) and of compounds on other plates; the dashed mark is chance
+    (0.5). Models show seed 0. Split 1, published construction; values from Jubail job 19619846.</p>
+</div>
+
+<script>
+// Arms in the order of Fig. 5a; the colour token marks the "own condition" dot of each arm.
+const ARMS = [["duplicate", "Second draw of the measured cells", "--own-dup"], ["recipe", "Rewired model", "--own-recipe"],
+              ["base", "Original model", "--own-base"], ["ctrl_line", "Line vehicle mean (no model)", "--own-ctrl"]];
+const VIRIDIS = ["#440154","#48186a","#472d7b","#424086","#3b528b","#33638d","#2c728e","#26828e","#21918c","#1fa088","#28ae80","#3fbc73","#5ec962","#84d44b","#addc30","#d8e219","#fde725"];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const STOPS = VIRIDIS.map(rgb);
+function colour(t) {                       // linear interpolation between the 17 viridis stops
+  const x = Math.min(Math.max(t, 0), 1) * 16, i = Math.min(Math.floor(x), 15), f = x - i;
+  return STOPS[i].map((c, k) => Math.round(c + (STOPS[i + 1][k] - c) * f));
+}
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const doseLabel = d => d.toLocaleString("en-US") + " nM";
+let DATA = [], cur = 0;
+
+// Decode one stored matrix: v = 2k, rank = 1 - v / (2 (nc - 1)), nc = candidates in the row; 255 = not a candidate.
+function decode(b64, n) {
+  const bin = atob(b64), v = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) v[i] = bin.charCodeAt(i);
+  const R = new Float32Array(n * n);
+  for (let r = 0; r < n; r++) {
+    let nc = 0;
+    for (let c = 0; c < n; c++) if (v[r * n + c] !== 255) nc++;
+    for (let c = 0; c < n; c++) R[r * n + c] = v[r * n + c] === 255 ? NaN : 1 - v[r * n + c] / (2 * (nc - 1));
+  }
+  return R;
+}
+
+function draw(canvas, R, plates) {
+  const n = plates.length, s = Math.max(4, Math.floor(600 / n));
+  canvas.width = canvas.height = n * s;
+  const g = canvas.getContext("2d"), blank = css("--blank");
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const x = R[r * n + c];
+    g.fillStyle = Number.isNaN(x) ? blank : "rgb(" + colour(x).join(",") + ")";
+    g.fillRect(c * s, r * s, s, s);
+  }
+  g.strokeStyle = css("--ink"); g.lineWidth = 2;        // outline each same-plate block on the diagonal
+  for (let a = 0, i = 1; i <= n; i++) if (i === n || plates[i] !== plates[a]) { g.strokeRect(a * s + 1, a * s + 1, (i - a) * s - 2, (i - a) * s - 2); a = i; }
+}
+
+function numbersRow(label, value, ownColour) {
+  const dot = `<span class="dot${ownColour ? " own" : ""}" style="left:${(value * 100).toFixed(1)}%${ownColour ? ";background:var(" + ownColour + ")" : ""}"></span>`;
+  return `<span>${label}</span><span class="track">${dot}</span><span class="v">${value.toFixed(3)}</span>`;
+}
+
+function render() {
+  const d = DATA[cur], n = d.plates.length, grid = document.getElementById("grid");
+  const counts = {}; d.plates.forEach(p => counts[p] = (counts[p] || 0) + 1);
+  document.getElementById("meta").textContent = `${d.line}, ${doseLabel(d.dose)}: ${n} conditions on ${Object.keys(counts).length} plates (` +
+    Object.entries(counts).map(([p, c]) => `plate ${p}: ${c}`).join(", ") + `). Context ${cur + 1} of ${DATA.length}.`;
+  grid.innerHTML = "";
+  for (const [arm, title, token] of ARMS) {
+    const R = decode(d.arms[arm], n), nums = d.numbers[arm], main = nums.single || nums["0"];
+    const card = document.createElement("section"); card.className = "card";
+    const seeds = nums["1"] ? `Own condition at seeds 1 and 2: ${nums["1"][0].toFixed(3)}, ${nums["2"][0].toFixed(3)}` : "";
+    card.innerHTML = `<h2>${title}</h2><canvas tabindex="0" aria-label="${title}: rank matrix, ${n} by ${n}"></canvas>
+      <div class="nums">${numbersRow("Own condition", main[0], token)}${numbersRow("Same plate", main[1])}${numbersRow("Other plates", main[2])}</div>
+      <p class="seeds">${seeds}</p>`;
+    grid.appendChild(card);
+    const cv = card.querySelector("canvas"); draw(cv, R, d.plates);
+    const show = ev => {
+      const b = cv.getBoundingClientRect(), c = Math.floor((ev.clientX - b.left) / b.width * n), r = Math.floor((ev.clientY - b.top) / b.height * n);
+      if (r < 0 || c < 0 || r >= n || c >= n) return;
+      const x = R[r * n + c], same = d.plates[r] === d.plates[c];
+      const what = Number.isNaN(x) ? "same compound, not a candidate" : `rank <b>${x.toFixed(3)}</b>${r === c ? " (the condition's own score)" : ""}`;
+      document.getElementById("tip").innerHTML = `<b>${title}</b><br>Prediction: ${d.compounds[r]} (plate ${d.plates[r]})<br>` +
+        `Measured change: ${d.compounds[c]} (plate ${d.plates[c]})${same ? ", same plate" : ""}<br>${what}`;
+    };
+    cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show);
+  }
+  document.getElementById("line").value = d.line;
+  document.querySelectorAll("#dose button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.dose) === d.dose)));
+}
+
+function pick(line, dose) { const i = DATA.findIndex(d => d.line === line && d.dose === dose); if (i >= 0) { cur = i; render(); } }
+
+function start() {
+  const lines = [...new Set(DATA.map(d => d.line))], doses = [...new Set(DATA.map(d => d.dose))].sort((a, b) => a - b);
+  const sel = document.getElementById("line");
+  sel.innerHTML = lines.map(l => `<option>${l}</option>`).join("");
+  sel.addEventListener("change", () => pick(sel.value, DATA[cur].dose));
+  const seg = document.getElementById("dose");
+  seg.innerHTML = doses.map(x => `<button type="button" data-dose="${x}" aria-pressed="false">${doseLabel(x)}</button>`).join("");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => pick(DATA[cur].line, Number(b.dataset.dose))));
+  document.getElementById("prev").addEventListener("click", () => { cur = (cur + DATA.length - 1) % DATA.length; render(); });
+  document.getElementById("next").addEventListener("click", () => { cur = (cur + 1) % DATA.length; render(); });
+  document.getElementById("ramp").style.background = "linear-gradient(90deg," + VIRIDIS.join(",") + ")";
+  cur = Math.max(0, DATA.findIndex(d => d.key === "HCT15|50.000000"));     // open on the context of Fig. 5a
+  render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
+DATA = /*__ED5_DATA__*/[];
+start();
+</script>
+</body>
+</html>

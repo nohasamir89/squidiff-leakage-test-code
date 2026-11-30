@@ -415,3 +415,12 @@ make_supp_table_s20.py
 supplementary_tables/supp_table_S20.csv
 supplementary_tables/supp_table_S20.md
 supplementary_tables/TABLE_NUMBERS.md
+figures/ed5_contexts/README.md
+figures/ed5_contexts/ed5_context_numbers.csv
+figures/ed5_contexts/ed5_heatmaps.npz
+figures/ed5_contexts/ed5_page_template.html
+figures/ed5_contexts/ed5_plate_rank_explorer.html
+figures/ed5_contexts/ed5_summary.json
+figures/ed5_contexts/make_ed5_contexts.py
+figures/ed5_contexts/make_ed5_page.py
+figures/ed5_contexts/run_ed5_contexts.sh
