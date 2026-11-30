@@ -1,0 +1,98 @@
+{
+ "rule": "see the header of make_fig1e_cells.py (approved 28 Nov 2026)",
+ "split": "drug_split_1",
+ "seed": 0,
+ "choice": {
+  "condition": "SW480_Artesunate_0.005_p4",
+  "n_cells": 500,
+  "recipe_energy_record": 0.1319615604935057,
+  "base_energy_record": 2.325903881316204,
+  "eligible": 2817,
+  "all_used_because_none_eligible": false,
+  "position_in_rewired_order": 1409,
+  "rank_in_original_order": 1684,
+  "original_percentile": 59.8,
+  "rewired_energy_eligible_median": 0.1319615604935057
+ },
+ "condition": {
+  "line": "SW480",
+  "plate": "4",
+  "i_cond": 2499,
+  "vehicle_pool_size": 9500,
+  "cells_per_group": 200,
+  "compound": "Artesunate",
+  "dose_field": "0.005",
+  "checks": [
+   "measured cells equal the stored cells (both runs)",
+   "vehicle pool mean equals the stored C (both runs)",
+   "generated groups have the same number of cells as the input"
+  ]
+ },
+ "pca": {
+  "fitted_on": "vehicle + measured cells of the condition",
+  "centred": true,
+  "scaled": false,
+  "variance_explained": [
+   0.1562476006265754,
+   0.051530931026963586
+  ]
+ },
+ "groups": {
+  "vehicle": {
+   "cells": 200,
+   "spread": 12.16902835126731,
+   "zero_entries_percent": 91.19
+  },
+  "measured": {
+   "cells": 200,
+   "spread": 11.742266484137525,
+   "zero_entries_percent": 90.73750000000001
+  },
+  "original": {
+   "cells": 200,
+   "spread": 30.76188607777053,
+   "zero_entries_percent": 28.2225
+  },
+  "rewired": {
+   "cells": 200,
+   "spread": 11.173556921476953,
+   "zero_entries_percent": 38.622499999999995
+  }
+ },
+ "energy_seed0_this_condition": {
+  "original": 2.0420963511163226,
+  "rewired": 0.16099631155875116,
+  "vehicle": 0.04183266395564189
+ },
+ "inputs": {
+  "runs": {
+   "s15_drug_split_1_base_seed_0": {
+    "vectors_sha256": "0706db3dff21c012e1d7410779ee6e4692260ad82ab3c95787ed29770264d95c",
+    "per_cell_sha256": "5cf7224f87cfa4b9fb9a2eb0dfdf422e784b4f45853c2e421167fac6dc923568",
+    "provenance_sha256": "b57d26bd19f84a2771b24e86a2a0468c86a641bfafc4475ebd8d02faa669d17f"
+   },
+   "s15_drug_split_1_recipe_seed_0": {
+    "vectors_sha256": "18dee6b31e5f5428a77ff8d75492f1ee88db30eeaaa92d9aa00f8eaaa3021160",
+    "per_cell_sha256": "0b6372c3a1f8045c1723e0ab7e00b2269bfe6b67a1c6327c11760fc4be8a91f9",
+    "provenance_sha256": "45fef99d8c4393de19c442481c0a6a7515c983f16fa7626ed95dd20e5fe642b1"
+   }
+  },
+  "per_condition_record": [
+   {
+    "path": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff/tahoe_results/step15_model_per_condition.csv",
+    "sha256": "1b9d8ffd623d9179e42379e93d567df133c6c9bdbca52fa395b29d3cec1f6a68",
+    "rows_split": 2899
+   },
+   {
+    "path": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff_ms/tahoe_results/step15_model_per_condition.csv",
+    "sha256": "1b9d8ffd623d9179e42379e93d567df133c6c9bdbca52fa395b29d3cec1f6a68",
+    "rows_split": 2899
+   }
+  ],
+  "data": {
+   "tahoe_test_drug_split_1.h5ad": "2ca703aa6399ec4ebaf5f4628f9a8316d22583a18be891880e39547a485e271c",
+   "tahoe_test_drug_split_1_control.h5ad": "f931ffa1ea74633b391a616edfa10533262868b78d02932d433f2f714f8f5edb"
+  }
+ },
+ "script_md5": "bfe28e85b92428635428fd2a39e1487a"
+}

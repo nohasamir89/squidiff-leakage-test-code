@@ -1,0 +1,322 @@
+{
+ "rule": "see the header of make_ed6_cells.py (approved 30 Nov 2026)",
+ "split": "drug_split_1",
+ "seed": 0,
+ "percentiles": [
+  5,
+  25,
+  50,
+  75,
+  95
+ ],
+ "gate": {
+  "fig1e_condition": "SW480_Artesunate_0.005_p4",
+  "reference_file": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff_ms/figures/fig1e_cells/fig1e_cells_coordinates.csv",
+  "reference_md5": "c711724e5a55ff9f6817517da566107a",
+  "largest_difference": 0.0,
+  "identical_byte_for_byte": true
+ },
+ "pca": {
+  "fitted_on": "vehicle + measured cells of each condition",
+  "centred": true,
+  "scaled": false
+ },
+ "conditions": [
+  {
+   "choice": {
+    "percentile": 5,
+    "condition": "RKO_Naproxen_0.5_p9",
+    "n_cells": 500,
+    "recipe_energy_record": 0.0272266127875268,
+    "base_energy_record": 2.074571408423304,
+    "eligible": 2817,
+    "position_in_rewired_order": 141,
+    "rank_in_original_order": 926,
+    "original_percentile": 32.9
+   },
+   "condition": {
+    "line": "RKO",
+    "plate": "9",
+    "i_cond": 1859,
+    "vehicle_pool_size": 7500,
+    "cells_per_group": 200,
+    "compound": "Naproxen",
+    "dose_field": "0.5"
+   },
+   "pca_variance_explained": [
+    0.11531841001783816,
+    0.045821387449438956
+   ],
+   "groups": {
+    "vehicle": {
+     "cells": 200,
+     "spread": 11.754951259528992,
+     "zero_entries_percent": 91.515
+    },
+    "measured": {
+     "cells": 200,
+     "spread": 11.837949749135158,
+     "zero_entries_percent": 91.445
+    },
+    "original": {
+     "cells": 200,
+     "spread": 28.430714288452382,
+     "zero_entries_percent": 26.75
+    },
+    "rewired": {
+     "cells": 200,
+     "spread": 11.323770072601283,
+     "zero_entries_percent": 39.285
+    }
+   },
+   "energy_seed0_this_condition": {
+    "original": 1.8611819491132966,
+    "rewired": 0.016324587013862413,
+    "vehicle": 0.02804741697108426
+   }
+  },
+  {
+   "choice": {
+    "percentile": 25,
+    "condition": "KATO III_Sapanisertib_0.005_p1",
+    "n_cells": 500,
+    "recipe_energy_record": 0.0696328324069437,
+    "base_energy_record": 2.3329702541824644,
+    "eligible": 2817,
+    "position_in_rewired_order": 705,
+    "rank_in_original_order": 1701,
+    "original_percentile": 60.4
+   },
+   "condition": {
+    "line": "KATO III",
+    "plate": "1",
+    "i_cond": 1257,
+    "vehicle_pool_size": 6500,
+    "cells_per_group": 200,
+    "compound": "Sapanisertib",
+    "dose_field": "0.005"
+   },
+   "pca_variance_explained": [
+    0.0968811614899007,
+    0.05178670755667353
+   ],
+   "groups": {
+    "vehicle": {
+     "cells": 200,
+     "spread": 11.267461993090128,
+     "zero_entries_percent": 89.315
+    },
+    "measured": {
+     "cells": 200,
+     "spread": 11.42005116040368,
+     "zero_entries_percent": 89.06500000000001
+    },
+    "original": {
+     "cells": 200,
+     "spread": 29.243804260424422,
+     "zero_entries_percent": 25.88
+    },
+    "rewired": {
+     "cells": 200,
+     "spread": 11.051690273276279,
+     "zero_entries_percent": 36.1475
+    }
+   },
+   "energy_seed0_this_condition": {
+    "original": 2.1449640387355338,
+    "rewired": 0.07158174319658528,
+    "vehicle": 0.28009107327148364
+   }
+  },
+  {
+   "choice": {
+    "percentile": 50,
+    "condition": "SW480_Artesunate_0.005_p4",
+    "n_cells": 500,
+    "recipe_energy_record": 0.1319615604935057,
+    "base_energy_record": 2.325903881316204,
+    "eligible": 2817,
+    "position_in_rewired_order": 1409,
+    "rank_in_original_order": 1684,
+    "original_percentile": 59.8
+   },
+   "condition": {
+    "line": "SW480",
+    "plate": "4",
+    "i_cond": 2499,
+    "vehicle_pool_size": 9500,
+    "cells_per_group": 200,
+    "compound": "Artesunate",
+    "dose_field": "0.005"
+   },
+   "pca_variance_explained": [
+    0.1562476006265754,
+    0.051530931026963586
+   ],
+   "groups": {
+    "vehicle": {
+     "cells": 200,
+     "spread": 12.16902835126731,
+     "zero_entries_percent": 91.19
+    },
+    "measured": {
+     "cells": 200,
+     "spread": 11.742266484137525,
+     "zero_entries_percent": 90.73750000000001
+    },
+    "original": {
+     "cells": 200,
+     "spread": 30.76188607777053,
+     "zero_entries_percent": 28.2225
+    },
+    "rewired": {
+     "cells": 200,
+     "spread": 11.173556921476953,
+     "zero_entries_percent": 38.622499999999995
+    }
+   },
+   "energy_seed0_this_condition": {
+    "original": 2.0420963511163226,
+    "rewired": 0.16099631155875116,
+    "vehicle": 0.04183266395564189
+   }
+  },
+  {
+   "choice": {
+    "percentile": 75,
+    "condition": "SW48_Triclosan_0.05_p5",
+    "n_cells": 500,
+    "recipe_energy_record": 0.257201414327992,
+    "base_energy_record": 1.6087127802339023,
+    "eligible": 2817,
+    "position_in_rewired_order": 2113,
+    "rank_in_original_order": 102,
+    "original_percentile": 3.6
+   },
+   "condition": {
+    "line": "SW48",
+    "plate": "5",
+    "i_cond": 2884,
+    "vehicle_pool_size": 7209,
+    "cells_per_group": 200,
+    "compound": "Triclosan",
+    "dose_field": "0.05"
+   },
+   "pca_variance_explained": [
+    0.0758777575338497,
+    0.06386467123527408
+   ],
+   "groups": {
+    "vehicle": {
+     "cells": 200,
+     "spread": 10.712681500054833,
+     "zero_entries_percent": 91.07
+    },
+    "measured": {
+     "cells": 200,
+     "spread": 11.426357348574822,
+     "zero_entries_percent": 91.8325
+    },
+    "original": {
+     "cells": 200,
+     "spread": 27.203533148536057,
+     "zero_entries_percent": 28.945
+    },
+    "rewired": {
+     "cells": 200,
+     "spread": 9.980204720146643,
+     "zero_entries_percent": 39.65
+    }
+   },
+   "energy_seed0_this_condition": {
+    "original": 1.5753987225607275,
+    "rewired": 0.2826997440700456,
+    "vehicle": 0.16437792560562592
+   }
+  },
+  {
+   "choice": {
+    "percentile": 95,
+    "condition": "LoVo_Lidocaine (hydrochloride)_0.5_p14",
+    "n_cells": 500,
+    "recipe_energy_record": 0.7674669709857405,
+    "base_energy_record": 1.5554674311847485,
+    "eligible": 2817,
+    "position_in_rewired_order": 2676,
+    "rank_in_original_order": 71,
+    "original_percentile": 2.5
+   },
+   "condition": {
+    "line": "LoVo",
+    "plate": "14",
+    "i_cond": 1624,
+    "vehicle_pool_size": 10000,
+    "cells_per_group": 200,
+    "compound": "Lidocaine (hydrochloride)",
+    "dose_field": "0.5"
+   },
+   "pca_variance_explained": [
+    0.0741059025842854,
+    0.040637445978077225
+   ],
+   "groups": {
+    "vehicle": {
+     "cells": 200,
+     "spread": 12.06788081812109,
+     "zero_entries_percent": 88.7425
+    },
+    "measured": {
+     "cells": 200,
+     "spread": 11.95812400684358,
+     "zero_entries_percent": 89.495
+    },
+    "original": {
+     "cells": 200,
+     "spread": 25.454288808237116,
+     "zero_entries_percent": 29.53
+    },
+    "rewired": {
+     "cells": 200,
+     "spread": 10.207034431820892,
+     "zero_entries_percent": 36.5825
+    }
+   },
+   "energy_seed0_this_condition": {
+    "original": 1.4095309904921116,
+    "rewired": 0.7433161808937552,
+    "vehicle": 0.10972540452506152
+   }
+  }
+ ],
+ "inputs": {
+  "runs": {
+   "s15_drug_split_1_base_seed_0": {
+    "vectors_sha256": "0706db3dff21c012e1d7410779ee6e4692260ad82ab3c95787ed29770264d95c",
+    "per_cell_sha256": "5cf7224f87cfa4b9fb9a2eb0dfdf422e784b4f45853c2e421167fac6dc923568",
+    "provenance_sha256": "b57d26bd19f84a2771b24e86a2a0468c86a641bfafc4475ebd8d02faa669d17f"
+   },
+   "s15_drug_split_1_recipe_seed_0": {
+    "vectors_sha256": "18dee6b31e5f5428a77ff8d75492f1ee88db30eeaaa92d9aa00f8eaaa3021160",
+    "per_cell_sha256": "0b6372c3a1f8045c1723e0ab7e00b2269bfe6b67a1c6327c11760fc4be8a91f9",
+    "provenance_sha256": "45fef99d8c4393de19c442481c0a6a7515c983f16fa7626ed95dd20e5fe642b1"
+   }
+  },
+  "per_condition_record": [
+   {
+    "path": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff/tahoe_results/step15_model_per_condition.csv",
+    "sha256": "1b9d8ffd623d9179e42379e93d567df133c6c9bdbca52fa395b29d3cec1f6a68",
+    "rows_split": 2899
+   },
+   {
+    "path": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff_ms/tahoe_results/step15_model_per_condition.csv",
+    "sha256": "1b9d8ffd623d9179e42379e93d567df133c6c9bdbca52fa395b29d3cec1f6a68",
+    "rows_split": 2899
+   }
+  ],
+  "data": {
+   "tahoe_test_drug_split_1.h5ad": "2ca703aa6399ec4ebaf5f4628f9a8316d22583a18be891880e39547a485e271c",
+   "tahoe_test_drug_split_1_control.h5ad": "f931ffa1ea74633b391a616edfa10533262868b78d02932d433f2f714f8f5edb"
+  }
+ },
+ "script_md5": "c70e1879f0176f73eebad8d9a3dd91ca"
+}

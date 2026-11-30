@@ -1,0 +1,867 @@
+{
+ "rule": "see the header of make_fig5a_heatmap.py (approved 28 Nov 2026)",
+ "split": "drug_split_1",
+ "worktree": "/scratch/ni2071/Diffusion/Squidiff_git/Squidiff_ms",
+ "synthetic_test": false,
+ "context": {
+  "key": "HCT15|50.000000",
+  "line": "HCT15",
+  "dose_nM": 50.0,
+  "conditions": 74,
+  "position": 21,
+  "of": 42,
+  "mean_recipe_score_record": 0.7155211718567883,
+  "conditions_per_plate": {
+   "1": 13,
+   "4": 19,
+   "7": 15,
+   "10": 17,
+   "13": 10
+  }
+ },
+ "context_means_sorted": [
+  {
+   "key": "SW 1088|50.000000",
+   "mean_recipe_score_record": 0.589964157706093
+  },
+  {
+   "key": "LS 180|5000.000000",
+   "mean_recipe_score_record": 0.655695172882673
+  },
+  {
+   "key": "SW480|500.000000",
+   "mean_recipe_score_record": 0.6668591879550783
+  },
+  {
+   "key": "SW 1088|500.000000",
+   "mean_recipe_score_record": 0.6672268907563026
+  },
+  {
+   "key": "SW 1088|5000.000000",
+   "mean_recipe_score_record": 0.6743717401612139
+  },
+  {
+   "key": "RKO|500.000000",
+   "mean_recipe_score_record": 0.6812143650499816
+  },
+  {
+   "key": "LoVo|5000.000000",
+   "mean_recipe_score_record": 0.6913765054390054
+  },
+  {
+   "key": "HT-29|50.000000",
+   "mean_recipe_score_record": 0.6980662169018335
+  },
+  {
+   "key": "LoVo|500.000000",
+   "mean_recipe_score_record": 0.6983224320210621
+  },
+  {
+   "key": "HCT15|5000.000000",
+   "mean_recipe_score_record": 0.6989316239316239
+  },
+  {
+   "key": "COLO 205|500.000000",
+   "mean_recipe_score_record": 0.7008531819490724
+  },
+  {
+   "key": "SNU-1|500.000000",
+   "mean_recipe_score_record": 0.701173228022543
+  },
+  {
+   "key": "HT-29|5000.000000",
+   "mean_recipe_score_record": 0.7042965714840714
+  },
+  {
+   "key": "SW48|500.000000",
+   "mean_recipe_score_record": 0.7083878398946891
+  },
+  {
+   "key": "RKO|5000.000000",
+   "mean_recipe_score_record": 0.7094684829059831
+  },
+  {
+   "key": "HCT15|500.000000",
+   "mean_recipe_score_record": 0.7101131268254557
+  },
+  {
+   "key": "H4|500.000000",
+   "mean_recipe_score_record": 0.7123197169772512
+  },
+  {
+   "key": "RKO|50.000000",
+   "mean_recipe_score_record": 0.7123964718142801
+  },
+  {
+   "key": "SNU-1|50.000000",
+   "mean_recipe_score_record": 0.712677574835109
+  },
+  {
+   "key": "HT-29|500.000000",
+   "mean_recipe_score_record": 0.7142424616397219
+  },
+  {
+   "key": "HCT15|50.000000",
+   "mean_recipe_score_record": 0.7155211718567883
+  },
+  {
+   "key": "LS 180|500.000000",
+   "mean_recipe_score_record": 0.7196964087375047
+  },
+  {
+   "key": "SW1417|500.000000",
+   "mean_recipe_score_record": 0.721042412275289
+  },
+  {
+   "key": "SNU-1|5000.000000",
+   "mean_recipe_score_record": 0.7218033702408703
+  },
+  {
+   "key": "SW1417|50.000000",
+   "mean_recipe_score_record": 0.7262510798469702
+  },
+  {
+   "key": "KATO III|500.000000",
+   "mean_recipe_score_record": 0.7284980871282242
+  },
+  {
+   "key": "LS 180|50.000000",
+   "mean_recipe_score_record": 0.7302713672576686
+  },
+  {
+   "key": "SW48|50.000000",
+   "mean_recipe_score_record": 0.7325313327025657
+  },
+  {
+   "key": "SW1417|5000.000000",
+   "mean_recipe_score_record": 0.7328355672105671
+  },
+  {
+   "key": "COLO 205|5000.000000",
+   "mean_recipe_score_record": 0.7337703962703962
+  },
+  {
+   "key": "SW48|5000.000000",
+   "mean_recipe_score_record": 0.7424096736596737
+  },
+  {
+   "key": "LoVo|50.000000",
+   "mean_recipe_score_record": 0.7446547574972233
+  },
+  {
+   "key": "SW480|50.000000",
+   "mean_recipe_score_record": 0.7456694708407039
+  },
+  {
+   "key": "COLO 205|50.000000",
+   "mean_recipe_score_record": 0.7494566484292511
+  },
+  {
+   "key": "KATO III|50.000000",
+   "mean_recipe_score_record": 0.7495929148326409
+  },
+  {
+   "key": "H4|50.000000",
+   "mean_recipe_score_record": 0.7515923457704279
+  },
+  {
+   "key": "A-172|500.000000",
+   "mean_recipe_score_record": 0.7672483442346456
+  },
+  {
+   "key": "SW480|5000.000000",
+   "mean_recipe_score_record": 0.771073717948718
+  },
+  {
+   "key": "H4|5000.000000",
+   "mean_recipe_score_record": 0.7758984071484071
+  },
+  {
+   "key": "A-172|5000.000000",
+   "mean_recipe_score_record": 0.7779113247863247
+  },
+  {
+   "key": "KATO III|5000.000000",
+   "mean_recipe_score_record": 0.7824312839937839
+  },
+  {
+   "key": "A-172|50.000000",
+   "mean_recipe_score_record": 0.7945094066669409
+  }
+ ],
+ "order": [
+  {
+   "row": 0,
+   "condition": "HCT15_Alpelisib_0.005_p1",
+   "compound": "Alpelisib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 1,
+   "condition": "HCT15_AZD-8055_0.005_p1",
+   "compound": "AZD-8055",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 2,
+   "condition": "HCT15_Bortezomib_0.005_p1",
+   "compound": "Bortezomib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 3,
+   "condition": "HCT15_Celecoxib_0.005_p1",
+   "compound": "Celecoxib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 4,
+   "condition": "HCT15_CP21R7_0.005_p1",
+   "compound": "CP21R7",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 5,
+   "condition": "HCT15_Futibatinib_0.005_p1",
+   "compound": "Futibatinib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 6,
+   "condition": "HCT15_GSK1059615_0.005_p1",
+   "compound": "GSK1059615",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 7,
+   "condition": "HCT15_NG25_0.005_p1",
+   "compound": "NG25",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 8,
+   "condition": "HCT15_OTS514_0.005_p1",
+   "compound": "OTS514",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 9,
+   "condition": "HCT15_Paclitaxel_0.005_p1",
+   "compound": "Paclitaxel",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 10,
+   "condition": "HCT15_Sapanisertib_0.005_p1",
+   "compound": "Sapanisertib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 11,
+   "condition": "HCT15_Tucatinib_0.005_p1",
+   "compound": "Tucatinib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 12,
+   "condition": "HCT15_Volasertib_0.005_p1",
+   "compound": "Volasertib",
+   "plate": 1,
+   "n_candidates": 74
+  },
+  {
+   "row": 13,
+   "condition": "HCT15_(R)-Verapamil (hydrochloride)_0.005_p4",
+   "compound": "(R)-Verapamil (hydrochloride)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 14,
+   "condition": "HCT15_18\u03b2-Glycyrrhetinic acid_0.005_p4",
+   "compound": "18\u03b2-Glycyrrhetinic acid",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 15,
+   "condition": "HCT15_Acetohexamide_0.005_p4",
+   "compound": "Acetohexamide",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 16,
+   "condition": "HCT15_Adenosine_0.005_p4",
+   "compound": "Adenosine",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 17,
+   "condition": "HCT15_Almonertinib (hydrochloride)_0.005_p4",
+   "compound": "Almonertinib (hydrochloride)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 18,
+   "condition": "HCT15_Artesunate_0.005_p4",
+   "compound": "Artesunate",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 19,
+   "condition": "HCT15_Bergenin_0.005_p4",
+   "compound": "Bergenin",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 20,
+   "condition": "HCT15_Clonidine (hydrochloride)_0.005_p4",
+   "compound": "Clonidine (hydrochloride)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 21,
+   "condition": "HCT15_Fusidic acid_0.005_p4",
+   "compound": "Fusidic acid",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 22,
+   "condition": "HCT15_Gallic acid (hydrate)_0.005_p4",
+   "compound": "Gallic acid (hydrate)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 23,
+   "condition": "HCT15_Gemfibrozil_0.005_p4",
+   "compound": "Gemfibrozil",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 24,
+   "condition": "HCT15_Isocorydine_0.005_p4",
+   "compound": "Isocorydine",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 25,
+   "condition": "HCT15_Lumateperone (tosylate)_0.005_p4",
+   "compound": "Lumateperone (tosylate)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 26,
+   "condition": "HCT15_Pentamidine (isethionate)_0.005_p4",
+   "compound": "Pentamidine (isethionate)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 27,
+   "condition": "HCT15_Rapamycin_0.005_p4",
+   "compound": "Rapamycin",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 28,
+   "condition": "HCT15_Ropivacaine (hydrochloride monohydrate)_0.005_p4",
+   "compound": "Ropivacaine (hydrochloride monohydrate)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 29,
+   "condition": "HCT15_Sinomenine_0.005_p4",
+   "compound": "Sinomenine",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 30,
+   "condition": "HCT15_Triclosan_0.005_p4",
+   "compound": "Triclosan",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 31,
+   "condition": "HCT15_Vinblastine (sulfate)_0.005_p4",
+   "compound": "Vinblastine (sulfate)",
+   "plate": 4,
+   "n_candidates": 74
+  },
+  {
+   "row": 32,
+   "condition": "HCT15_Cytarabine_0.005_p7",
+   "compound": "Cytarabine",
+   "plate": 7,
+   "n_candidates": 73
+  },
+  {
+   "row": 33,
+   "condition": "HCT15_Doxycycline (monohydrate)_0.005_p7",
+   "compound": "Doxycycline (monohydrate)",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 34,
+   "condition": "HCT15_Erlotinib_0.005_p7",
+   "compound": "Erlotinib",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 35,
+   "condition": "HCT15_Fenofibrate_0.005_p7",
+   "compound": "Fenofibrate",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 36,
+   "condition": "HCT15_Ferulic acid_0.005_p7",
+   "compound": "Ferulic acid",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 37,
+   "condition": "HCT15_Fluvoxamine_0.005_p7",
+   "compound": "Fluvoxamine",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 38,
+   "condition": "HCT15_Hesperidin_0.005_p7",
+   "compound": "Hesperidin",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 39,
+   "condition": "HCT15_Lucanthone_0.005_p7",
+   "compound": "Lucanthone",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 40,
+   "condition": "HCT15_Phenytoin (sodium)_0.005_p7",
+   "compound": "Phenytoin (sodium)",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 41,
+   "condition": "HCT15_Pravastatin (sodium)_0.005_p7",
+   "compound": "Pravastatin (sodium)",
+   "plate": 7,
+   "n_candidates": 73
+  },
+  {
+   "row": 42,
+   "condition": "HCT15_Rutin (trihydrate)_0.005_p7",
+   "compound": "Rutin (trihydrate)",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 43,
+   "condition": "HCT15_Silodosin_0.005_p7",
+   "compound": "Silodosin",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 44,
+   "condition": "HCT15_Simotinib_0.005_p7",
+   "compound": "Simotinib",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 45,
+   "condition": "HCT15_Thymopentin_0.005_p7",
+   "compound": "Thymopentin",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 46,
+   "condition": "HCT15_Tranilast_0.005_p7",
+   "compound": "Tranilast",
+   "plate": 7,
+   "n_candidates": 74
+  },
+  {
+   "row": 47,
+   "condition": "HCT15_Artemether_0.005_p10",
+   "compound": "Artemether",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 48,
+   "condition": "HCT15_Ataluren_0.005_p10",
+   "compound": "Ataluren",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 49,
+   "condition": "HCT15_Atazanavir (sulfate)_0.005_p10",
+   "compound": "Atazanavir (sulfate)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 50,
+   "condition": "HCT15_Bestatin (hydrochloride)_0.005_p10",
+   "compound": "Bestatin (hydrochloride)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 51,
+   "condition": "HCT15_Bexarotene_0.005_p10",
+   "compound": "Bexarotene",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 52,
+   "condition": "HCT15_Clobetasol propionate_0.005_p10",
+   "compound": "Clobetasol propionate",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 53,
+   "condition": "HCT15_Crizotinib (hydrochloride)_0.005_p10",
+   "compound": "Crizotinib (hydrochloride)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 54,
+   "condition": "HCT15_Darolutamide_0.005_p10",
+   "compound": "Darolutamide",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 55,
+   "condition": "HCT15_Dexamethasone_0.005_p10",
+   "compound": "Dexamethasone",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 56,
+   "condition": "HCT15_Digitoxin_0.005_p10",
+   "compound": "Digitoxin",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 57,
+   "condition": "HCT15_Entrectinib_0.005_p10",
+   "compound": "Entrectinib",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 58,
+   "condition": "HCT15_Imiquimod (hydrochloride)_0.005_p10",
+   "compound": "Imiquimod (hydrochloride)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 59,
+   "condition": "HCT15_Loperamide (hydrochloride)_0.005_p10",
+   "compound": "Loperamide (hydrochloride)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 60,
+   "condition": "HCT15_Lopinavir_0.005_p10",
+   "compound": "Lopinavir",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 61,
+   "condition": "HCT15_Ouabain (Octahydrate)_0.005_p10",
+   "compound": "Ouabain (Octahydrate)",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 62,
+   "condition": "HCT15_Pentoxifylline_0.005_p10",
+   "compound": "Pentoxifylline",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 63,
+   "condition": "HCT15_Voriconazole_0.005_p10",
+   "compound": "Voriconazole",
+   "plate": 10,
+   "n_candidates": 74
+  },
+  {
+   "row": 64,
+   "condition": "HCT15_Abemaciclib_0.005_p13",
+   "compound": "Abemaciclib",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 65,
+   "condition": "HCT15_Cytarabine_0.005_p13",
+   "compound": "Cytarabine",
+   "plate": 13,
+   "n_candidates": 73
+  },
+  {
+   "row": 66,
+   "condition": "HCT15_Irinotecan (hydrochloride)_0.005_p13",
+   "compound": "Irinotecan (hydrochloride)",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 67,
+   "condition": "HCT15_Methylprednisolone succinate_0.005_p13",
+   "compound": "Methylprednisolone succinate",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 68,
+   "condition": "HCT15_Naproxen_0.005_p13",
+   "compound": "Naproxen",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 69,
+   "condition": "HCT15_olaparib_0.005_p13",
+   "compound": "olaparib",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 70,
+   "condition": "HCT15_Ornidazole_0.005_p13",
+   "compound": "Ornidazole",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 71,
+   "condition": "HCT15_PF-06260933_0.005_p13",
+   "compound": "PF-06260933",
+   "plate": 13,
+   "n_candidates": 74
+  },
+  {
+   "row": 72,
+   "condition": "HCT15_Pravastatin (sodium)_0.005_p13",
+   "compound": "Pravastatin (sodium)",
+   "plate": 13,
+   "n_candidates": 73
+  },
+  {
+   "row": 73,
+   "condition": "HCT15_Ribociclib_0.005_p13",
+   "compound": "Ribociclib",
+   "plate": 13,
+   "n_candidates": 74
+  }
+ ],
+ "arms": {
+  "duplicate": {
+   "label": "Second draw of the measured cells",
+   "heatmap": "single realization",
+   "context_mean_score_record": 0.9202918672096754,
+   "diagonal_gate": {
+    "max_abs_difference": 0.0,
+    "mean_diagonal_seed0": 0.9202918672096754,
+    "scored_rows": 74
+   },
+   "descriptive": {
+    "mean_rank_same_plate_other_candidates": 0.7359869983925803,
+    "n_same_plate_pairs": 1070,
+    "mean_rank_other_plates": 0.43447142179908116,
+    "n_other_plate_pairs": 4328
+   }
+  },
+  "recipe": {
+   "label": "Rewired model",
+   "heatmap": "seed 0",
+   "context_mean_score_record": 0.7155211718567883,
+   "diagonal_gate": {
+    "max_abs_difference": 0.0,
+    "mean_diagonal_seed0": 0.71637562219754,
+    "scored_rows": 74
+   },
+   "descriptive": {
+    "mean_rank_same_plate_other_candidates": 0.6956311611829472,
+    "n_same_plate_pairs": 1070,
+    "mean_rank_other_plates": 0.44793504193429495,
+    "n_other_plate_pairs": 4328
+   }
+  },
+  "base": {
+   "label": "Original model",
+   "heatmap": "seed 0",
+   "context_mean_score_record": 0.5538817927516557,
+   "diagonal_gate": {
+    "max_abs_difference": 0.0,
+    "mean_diagonal_seed0": 0.5596564029783208,
+    "scored_rows": 74
+   },
+   "descriptive": {
+    "mean_rank_same_plate_other_candidates": 0.5696770224327515,
+    "n_same_plate_pairs": 1070,
+    "mean_rank_other_plates": 0.4817539307247135,
+    "n_other_plate_pairs": 4328
+   }
+  },
+  "ctrl_line": {
+   "label": "Line vehicle mean (no model)",
+   "heatmap": "single realization",
+   "context_mean_score_record": 0.7518871611337364,
+   "diagonal_gate": {
+    "max_abs_difference": 0.0,
+    "mean_diagonal_seed0": 0.7518871611337363,
+    "scored_rows": 74
+   },
+   "descriptive": {
+    "mean_rank_same_plate_other_candidates": 0.7290430873838889,
+    "n_same_plate_pairs": 1070,
+    "mean_rank_other_plates": 0.439067524624617,
+    "n_other_plate_pairs": 4328
+   }
+  }
+ },
+ "gates_all_conditions": {
+  "duplicate": {
+   "max_abs_difference": 0.0,
+   "scored_conditions": 2899
+  },
+  "ctrl_line": {
+   "max_abs_difference": 0.0,
+   "scored_conditions": 2899
+  },
+  "recipe": {
+   "max_abs_difference": 0.0,
+   "scored_conditions": 2899
+  },
+  "base": {
+   "max_abs_difference": 0.0,
+   "scored_conditions": 2899
+  }
+ },
+ "pool_mean_max_deviation": 2.1540893195393096e-05,
+ "inputs": {
+  "record": {
+   "path": "tahoe_results/step26_source_per_condition.csv",
+   "sha256": "b61103a2f20bec5df8d9e342b282fc79d604c3a257e7ca1828e05db389391c15"
+  },
+  "data_record": {
+   "path": "tahoe_results/step15_data_record.json",
+   "sha256": "06c4b547a8a1831a8e7fcaa1e7dc1d91c1bfbec850c8893b5b643b5b7c7195ba"
+  },
+  "library": {
+   "score_step15_tahoe.py": "4c82ffa29225f15431e8c93cb339410e982e016972b39425757d67ae8e4008e3",
+   "score_step15c_tahoe.py": "23fa403ea1d4aebd2f3dff66616def314b7592ee4860e0ea2b473a5459ed038d",
+   "step14_metrics.py": "e136b81c57a6ddb8e73199ba9f90434a07a3a5ac261ef4b98d96076df40f9779"
+  },
+  "runs": {
+   "s15_drug_split_1_recipe_seed_0": {
+    "tag": "s15_drug_split_1_recipe_seed_0",
+    "vectors_sha256": "18dee6b31e5f5428a77ff8d75492f1ee88db30eeaaa92d9aa00f8eaaa3021160",
+    "per_cell_sha256": "0b6372c3a1f8045c1723e0ab7e00b2269bfe6b67a1c6327c11760fc4be8a91f9",
+    "checkpoint_sha256": "6ad100e4ce89269fb663648115da002c7f94921d50342bb60512a406ccb40335",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   },
+   "s15_drug_split_1_recipe_seed_1": {
+    "tag": "s15_drug_split_1_recipe_seed_1",
+    "vectors_sha256": "d52300a3774543b80f39ace00a06204121952b77a61853522f5c47c71c58064b",
+    "per_cell_sha256": "4e21d2a29a4fab7ec140bd760eca4ca1e3ec1b29ccee5f82364fef5c9b61b014",
+    "checkpoint_sha256": "18baa18bd226c760239dd5ea06993386491eae5d163cf29a4da811e95e567d27",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   },
+   "s15_drug_split_1_recipe_seed_2": {
+    "tag": "s15_drug_split_1_recipe_seed_2",
+    "vectors_sha256": "4cf558198597a48dd52021442fc65e43ded1fa1e5e9ca6b2e60f199c8153c8e4",
+    "per_cell_sha256": "5ef3baaa36be776a4382c40528b272727244151cddaafa13ee62548ca573c38a",
+    "checkpoint_sha256": "25cf06b5b36e5a5b398c78bb958b205cfaebc7504b28ab3fd2a839d832a520bb",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   },
+   "s15_drug_split_1_base_seed_0": {
+    "tag": "s15_drug_split_1_base_seed_0",
+    "vectors_sha256": "0706db3dff21c012e1d7410779ee6e4692260ad82ab3c95787ed29770264d95c",
+    "per_cell_sha256": "5cf7224f87cfa4b9fb9a2eb0dfdf422e784b4f45853c2e421167fac6dc923568",
+    "checkpoint_sha256": "d820bb96df364db9ce444bba96f33d155bdad8fb0cb017c224f3485297d96524",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   },
+   "s15_drug_split_1_base_seed_1": {
+    "tag": "s15_drug_split_1_base_seed_1",
+    "vectors_sha256": "ef0e5b1c93bb0baac19c2942c255c2770f2692f0d65994fd87312d6c783e2d5a",
+    "per_cell_sha256": "f80aa198b7fc3d8595f3b8a0e616fb9f6a6a96882d142a66e453d80b19535d86",
+    "checkpoint_sha256": "47b85cdb42a8a79a7abed1257a5e9de828284b217681fab94f390644d0125a67",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   },
+   "s15_drug_split_1_base_seed_2": {
+    "tag": "s15_drug_split_1_base_seed_2",
+    "vectors_sha256": "3dd22b15c309be5f7f299005bd091854561a527ce11f163c157777873abab99f",
+    "per_cell_sha256": "66a459923148a96063fceb265bd1787a02eeea195dc1affa5e04da3550a28f96",
+    "checkpoint_sha256": "4c79d3e22d42089dd2796655008d9e9b2ca70fee74d40b12210a70e2e10e671b",
+    "training_commit": "116b9f513dfa353aa939b3d05ab35172f2f8d3e1",
+    "eval_commit": "030695cdba9e3c8294be5ef93ca4d76809ddc754"
+   }
+  },
+  "data": {
+   "tahoe_test_drug_split_1.h5ad": "2ca703aa6399ec4ebaf5f4628f9a8316d22583a18be891880e39547a485e271c",
+   "tahoe_test_drug_split_1_control.h5ad": "f931ffa1ea74633b391a616edfa10533262868b78d02932d433f2f714f8f5edb"
+  }
+ },
+ "script_md5": "b530fe38f576ea070a1e604cc8a6af75"
+}

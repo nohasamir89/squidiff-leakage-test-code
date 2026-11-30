@@ -424,3 +424,16 @@ figures/ed5_contexts/ed5_summary.json
 figures/ed5_contexts/make_ed5_contexts.py
 figures/ed5_contexts/make_ed5_page.py
 figures/ed5_contexts/run_ed5_contexts.sh
+figures/ed6_cells/README.md
+figures/ed6_cells/ed6_cells_coordinates.csv
+figures/ed6_cells/ed6_cells_summary.json
+figures/ed6_cells/make_ed6_cells.py
+figures/ed6_cells/run_ed6_cells.sh
+figures/fig1e_cells/fig1e_cells_coordinates.csv
+figures/fig1e_cells/fig1e_cells_summary.json
+figures/fig1e_cells/make_fig1e_cells.py
+figures/fig1e_cells/run_fig1e_cells.sh
+figures/fig5a_heatmap/fig5a_heatmap_cells.csv
+figures/fig5a_heatmap/fig5a_heatmap_summary.json
+figures/fig5a_heatmap/make_fig5a_heatmap.py
+figures/fig5a_heatmap/run_fig5a_heatmap.sh
