@@ -437,3 +437,13 @@ figures/fig5a_heatmap/fig5a_heatmap_cells.csv
 figures/fig5a_heatmap/fig5a_heatmap_summary.json
 figures/fig5a_heatmap/make_fig5a_heatmap.py
 figures/fig5a_heatmap/run_fig5a_heatmap.sh
+figures/video_steps/README.md
+figures/video_steps/Supplementary_Video_1.mp4
+figures/video_steps/check_video_inputs.py
+figures/video_steps/make_video.py
+figures/video_steps/make_video_steps.py
+figures/video_steps/run_video_steps.sh
+figures/video_steps/video_steps_base.json
+figures/video_steps/video_steps_base.npz
+figures/video_steps/video_steps_recipe.json
+figures/video_steps/video_steps_recipe.npz
