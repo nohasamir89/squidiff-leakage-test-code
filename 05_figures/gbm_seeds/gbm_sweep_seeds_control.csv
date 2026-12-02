@@ -1,0 +1,11 @@
+model,largest_difference_to_record,where,verdict,model_md5,model_date,node
+n100,0.000046,oligodendrocyte recon_R_vehicle,reproduced,a13eb1ec2dab0735d83273d2386fde24,2026-07-01 04:41,cn274
+n200,0.000050,oligodendrocyte A_R_all,reproduced,458565208f4f3a9c202bfc5863a6429e,2026-07-16 04:22,cn274
+n300,0.000050,tumour B_R_deg,reproduced,b0a40cb830e9a05fc40c93582e0f6e46,2026-07-01 04:27,cn274
+n400,0.000049,oligodendrocyte A_R_deg,reproduced,bf3aa52f1cfe0685c0cb08891107b0b5,2026-10-31 17:37,cn274
+n500,0.000048,tumour recon_R_vehicle,reproduced,5d24d20dc64eaa7478fb7c7c5b917865,2026-07-01 04:40,cn274
+n600,0.000049,oligodendrocyte B_R_deg,reproduced,4dc3ad81bc96eb818bb4b24fdcbe9bc6,2026-07-01 04:41,cn274
+n700,0.000049,tumour B_R_all,reproduced,cca930b1dae73ba6c43ae396f8b340f4,2026-07-01 04:45,cn274
+n800,0.000047,tumour A_R_all,reproduced,ecf5f08538c6595cda65a02db301537c,2026-07-01 04:45,cn274
+n900,0.000049,tumour A_R_deg,reproduced,78d23f0aca1e26a873e12ce9276cbafd,2026-07-01 04:46,cn274
+n1000,0.000050,tumour BminusC_R_deg,reproduced,773b512801fbc68bc943682ff004a6fc,2026-07-01 04:46,cn274

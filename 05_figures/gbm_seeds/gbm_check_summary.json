@@ -1,0 +1,105 @@
+{
+ "rule": "changes the result only if the three values of one arm all lie above or all below the three values of the other arm",
+ "quantities": {
+  "reconstruction_tumour": {
+   "with_embedding": [
+    0.9907205104827881,
+    0.98525071144104,
+    0.9901867508888245
+   ],
+   "without_embedding": [
+    0.987921953201294,
+    0.9902440309524536,
+    0.9897676706314087
+   ],
+   "june_model": 0.8715860843658447,
+   "range_with": [
+    0.98525071144104,
+    0.9907205104827881
+   ],
+   "range_without": [
+    0.987921953201294,
+    0.9902440309524536
+   ],
+   "mean_with": 0.9887193242708842,
+   "mean_without": 0.9893112182617188,
+   "ranges_separated": false,
+   "verdict": "no difference beyond the variation between training runs"
+  },
+  "reconstruction_oligodendrocyte": {
+   "with_embedding": [
+    0.9961514472961426,
+    0.9966505765914917,
+    0.9961042404174805
+   ],
+   "without_embedding": [
+    0.9963166117668152,
+    0.9962539076805115,
+    0.9964159727096558
+   ],
+   "june_model": 0.9960725903511047,
+   "range_with": [
+    0.9961042404174805,
+    0.9966505765914917
+   ],
+   "range_without": [
+    0.9962539076805115,
+    0.9964159727096558
+   ],
+   "mean_with": 0.996302088101705,
+   "mean_without": 0.9963288307189941,
+   "ranges_separated": false,
+   "verdict": "no difference beyond the variation between training runs"
+  },
+  "published_protocol_tumour": {
+   "with_embedding": [
+    0.8401248097419739,
+    0.8390467762947083,
+    0.8495186567306519
+   ],
+   "without_embedding": [
+    0.8381576180458069,
+    0.8367538690567017,
+    0.8425471901893615
+   ],
+   "june_model": 0.7342553019523621,
+   "range_with": [
+    0.8390467762947083,
+    0.8495186567306519
+   ],
+   "range_without": [
+    0.8367538690567017,
+    0.8425471901893615
+   ],
+   "mean_with": 0.8428967475891113,
+   "mean_without": 0.8391528924306234,
+   "ranges_separated": false,
+   "verdict": "no difference beyond the variation between training runs"
+  },
+  "published_protocol_oligodendrocyte": {
+   "with_embedding": [
+    0.9356602668762207,
+    0.9430614471435547,
+    0.9427242994308471
+   ],
+   "without_embedding": [
+    0.9300454020500183,
+    0.9393708944320679,
+    0.9404014587402344
+   ],
+   "june_model": 0.9346028089523315,
+   "range_with": [
+    0.9356602668762207,
+    0.9430614471435547
+   ],
+   "range_without": [
+    0.9300454020500183,
+    0.9404014587402344
+   ],
+   "mean_with": 0.9404820044835409,
+   "mean_without": 0.9366059184074401,
+   "ranges_separated": false,
+   "verdict": "no difference beyond the variation between training runs"
+  }
+ }
+}

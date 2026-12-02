@@ -7,3 +7,4 @@ secondary-screen-dose-response-curve-parameters.csv   # PRISM Repurposing second
 secondary-screen-cell-line-info.csv   # same PRISM download as above
 step20_analysis.json   # final-mode record of Step 20, never produced: Step 20 ran in development mode only (record step20_analysis_development.json); the final-mode branch of plot_step20.py has no input
 step20_long.csv   # same: final-mode per-condition table of Step 20, never produced (the development table step20_long_development.csv is packaged)
+train_record.json   # training record written by gbm_check_train.py into each of the six run folders of job 19628311 (gbm_check_embedding/run_<arm>_seed<k>/); six files with one name, kept on the cluster; gbm_check_collect.py reads them only to check that each model has the architecture of its arm; the results are in the packaged gbm_check_table.csv and gbm_check_summary.json

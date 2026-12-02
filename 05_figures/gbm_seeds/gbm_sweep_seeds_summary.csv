@@ -1,0 +1,305 @@
+model,n_genes,cell_type,quantity,mean,min,max,range,seed_of_min,seed_of_max,sampler_draw,reconstruction_check_of_size
+n100,100,tumour,reconstruction,0.976175,0.975698,0.977169,0.001471,9,0,not sensitive,pass
+n100,100,tumour,A_r2_all,0.981160,0.979435,0.982105,0.002671,6,0,not sensitive,pass
+n100,100,tumour,A_r2_deg,0.980325,0.978670,0.981162,0.002492,6,3,not sensitive,pass
+n100,100,tumour,A_R_all,0.992530,0.991810,0.993050,0.001240,6,0,not sensitive,pass
+n100,100,tumour,A_R_deg,0.992455,0.991812,0.992790,0.000977,6,3,not sensitive,pass
+n100,100,tumour,B_r2_all,0.520126,0.516368,0.523456,0.007087,9,0,not sensitive,pass
+n100,100,tumour,B_r2_deg,0.419340,0.414556,0.423338,0.008782,9,0,not sensitive,pass
+n100,100,tumour,B_R_all,0.753554,0.750416,0.756511,0.006095,9,0,not sensitive,pass
+n100,100,tumour,B_R_deg,0.695165,0.690843,0.699127,0.008284,9,0,not sensitive,pass
+n100,100,tumour,C_r2_all,0.474373,0.474373,0.474373,0.000000,0,0,not sensitive,pass
+n100,100,tumour,C_r2_deg,0.360983,0.360983,0.360983,0.000000,0,0,not sensitive,pass
+n100,100,tumour,C_R_all,0.707073,0.707073,0.707073,0.000000,0,0,not sensitive,pass
+n100,100,tumour,C_R_deg,0.631276,0.631276,0.631276,0.000000,0,0,not sensitive,pass
+n100,100,tumour,BminusC_r2_deg,0.058358,0.053573,0.062355,0.008782,9,0,not sensitive,pass
+n100,100,tumour,BminusC_R_deg,0.063889,0.059567,0.067851,0.008284,9,0,not sensitive,pass
+n100,100,oligodendrocyte,reconstruction,0.998501,0.998444,0.998610,0.000166,2,1,not sensitive,pass
+n100,100,oligodendrocyte,A_r2_all,0.997289,0.997192,0.997402,0.000209,1,6,not sensitive,pass
+n100,100,oligodendrocyte,A_r2_deg,0.997128,0.997014,0.997216,0.000201,1,0,not sensitive,pass
+n100,100,oligodendrocyte,A_R_all,0.998854,0.998822,0.998897,0.000075,1,7,not sensitive,pass
+n100,100,oligodendrocyte,A_R_deg,0.998758,0.998718,0.998793,0.000075,1,7,not sensitive,pass
+n100,100,oligodendrocyte,B_r2_all,0.839141,0.838409,0.840132,0.001723,4,9,not sensitive,pass
+n100,100,oligodendrocyte,B_r2_deg,0.807109,0.806231,0.808204,0.001973,4,9,not sensitive,pass
+n100,100,oligodendrocyte,B_R_all,0.933193,0.932846,0.933657,0.000810,4,9,not sensitive,pass
+n100,100,oligodendrocyte,B_R_deg,0.919527,0.919108,0.920007,0.000899,4,9,not sensitive,pass
+n100,100,oligodendrocyte,C_r2_all,0.832043,0.832043,0.832043,0.000000,0,0,not sensitive,pass
+n100,100,oligodendrocyte,C_r2_deg,0.796639,0.796639,0.796639,0.000000,0,0,not sensitive,pass
+n100,100,oligodendrocyte,C_R_all,0.924094,0.924094,0.924094,0.000000,0,0,not sensitive,pass
+n100,100,oligodendrocyte,C_R_deg,0.907500,0.907500,0.907500,0.000000,0,0,not sensitive,pass
+n100,100,oligodendrocyte,BminusC_r2_deg,0.010470,0.009593,0.011566,0.001973,4,9,not sensitive,pass
+n100,100,oligodendrocyte,BminusC_R_deg,0.012027,0.011608,0.012507,0.000899,4,9,not sensitive,pass
+n200,200,tumour,reconstruction,0.986107,0.985327,0.986696,0.001369,6,7,not sensitive,pass
+n200,200,tumour,A_r2_all,0.968797,0.962777,0.973236,0.010460,3,5,not sensitive,pass
+n200,200,tumour,A_r2_deg,0.974113,0.968866,0.977167,0.008301,3,9,not sensitive,pass
+n200,200,tumour,A_R_all,0.989376,0.987291,0.990974,0.003683,3,5,not sensitive,pass
+n200,200,tumour,A_R_deg,0.988510,0.986348,0.989623,0.003275,3,9,not sensitive,pass
+n200,200,tumour,B_r2_all,0.620656,0.613240,0.626528,0.013288,2,9,not sensitive,pass
+n200,200,tumour,B_r2_deg,0.389025,0.378386,0.396825,0.018439,8,9,not sensitive,pass
+n200,200,tumour,B_R_all,0.803013,0.797900,0.807094,0.009195,2,9,not sensitive,pass
+n200,200,tumour,B_R_deg,0.663313,0.654804,0.669188,0.014384,8,9,not sensitive,pass
+n200,200,tumour,C_r2_all,0.526986,0.526986,0.526986,0.000000,0,0,not sensitive,pass
+n200,200,tumour,C_r2_deg,0.217511,0.217511,0.217511,0.000000,0,0,not sensitive,pass
+n200,200,tumour,C_R_all,0.735493,0.735493,0.735493,0.000000,0,0,not sensitive,pass
+n200,200,tumour,C_R_deg,0.532237,0.532237,0.532237,0.000000,0,0,not sensitive,pass
+n200,200,tumour,BminusC_r2_deg,0.171514,0.160875,0.179314,0.018439,8,9,not sensitive,pass
+n200,200,tumour,BminusC_R_deg,0.131077,0.122567,0.136951,0.014384,8,9,not sensitive,pass
+n200,200,oligodendrocyte,reconstruction,0.996505,0.995505,0.997111,0.001606,4,3,not sensitive,pass
+n200,200,oligodendrocyte,A_r2_all,0.983347,0.969730,0.988930,0.019200,9,5,not sensitive,pass
+n200,200,oligodendrocyte,A_r2_deg,0.982445,0.961391,0.989965,0.028574,9,5,sensitive,pass
+n200,200,oligodendrocyte,A_R_all,0.994525,0.988370,0.996844,0.008474,9,5,not sensitive,pass
+n200,200,oligodendrocyte,A_R_deg,0.992842,0.982677,0.996292,0.013615,9,5,not sensitive,pass
+n200,200,oligodendrocyte,B_r2_all,0.856132,0.852662,0.859651,0.006989,6,8,not sensitive,pass
+n200,200,oligodendrocyte,B_r2_deg,0.785349,0.779138,0.789178,0.010041,6,8,not sensitive,pass
+n200,200,oligodendrocyte,B_R_all,0.930957,0.929111,0.932890,0.003779,6,8,not sensitive,pass
+n200,200,oligodendrocyte,B_R_deg,0.894383,0.891245,0.896425,0.005180,6,8,not sensitive,pass
+n200,200,oligodendrocyte,C_r2_all,0.845635,0.845635,0.845635,0.000000,0,0,not sensitive,pass
+n200,200,oligodendrocyte,C_r2_deg,0.752682,0.752682,0.752682,0.000000,0,0,not sensitive,pass
+n200,200,oligodendrocyte,C_R_all,0.927308,0.927308,0.927308,0.000000,0,0,not sensitive,pass
+n200,200,oligodendrocyte,C_R_deg,0.885076,0.885076,0.885076,0.000000,0,0,not sensitive,pass
+n200,200,oligodendrocyte,BminusC_r2_deg,0.032667,0.026456,0.036497,0.010041,6,8,not sensitive,pass
+n200,200,oligodendrocyte,BminusC_R_deg,0.009307,0.006169,0.011349,0.005180,6,8,not sensitive,pass
+n300,300,tumour,reconstruction,0.576534,0.517674,0.652684,0.135009,8,2,sensitive,fail
+n300,300,tumour,A_r2_all,-2.020152,-3.020676,-1.045997,1.974679,8,2,sensitive,fail
+n300,300,tumour,A_r2_deg,-0.002754,-0.324417,0.364453,0.688869,8,2,sensitive,fail
+n300,300,tumour,A_R_all,0.649153,0.581515,0.713397,0.131882,8,2,sensitive,fail
+n300,300,tumour,A_R_deg,0.831228,0.777899,0.892197,0.114297,8,2,sensitive,fail
+n300,300,tumour,B_r2_all,-2.042257,-3.000873,-1.084894,1.915979,8,2,sensitive,fail
+n300,300,tumour,B_r2_deg,-0.215649,-0.549897,0.080307,0.630204,8,2,sensitive,fail
+n300,300,tumour,B_R_all,0.521037,0.458959,0.584584,0.125625,8,2,sensitive,fail
+n300,300,tumour,B_R_deg,0.585398,0.505702,0.645070,0.139368,5,2,sensitive,fail
+n300,300,tumour,C_r2_all,0.617110,0.617110,0.617110,0.000000,0,0,not sensitive,fail
+n300,300,tumour,C_r2_deg,0.265025,0.265025,0.265025,0.000000,0,0,not sensitive,fail
+n300,300,tumour,C_R_all,0.791199,0.791199,0.791199,0.000000,0,0,not sensitive,fail
+n300,300,tumour,C_R_deg,0.561282,0.561282,0.561282,0.000000,0,0,not sensitive,fail
+n300,300,tumour,BminusC_r2_deg,-0.480674,-0.814922,-0.184718,0.630204,8,2,sensitive,fail
+n300,300,tumour,BminusC_R_deg,0.024116,-0.055581,0.083787,0.139368,5,2,sensitive,fail
+n300,300,oligodendrocyte,reconstruction,0.845071,0.817006,0.864838,0.047831,9,2,sensitive,fail
+n300,300,oligodendrocyte,A_r2_all,-1.244661,-1.902864,-0.763871,1.138993,8,3,sensitive,fail
+n300,300,oligodendrocyte,A_r2_deg,-0.952107,-1.393361,-0.421072,0.972289,1,3,sensitive,fail
+n300,300,oligodendrocyte,A_R_all,0.828768,0.796654,0.856594,0.059939,8,2,sensitive,fail
+n300,300,oligodendrocyte,A_R_deg,0.838000,0.795690,0.875947,0.080257,7,3,sensitive,fail
+n300,300,oligodendrocyte,B_r2_all,-0.988174,-1.337255,-0.578225,0.759030,8,3,sensitive,fail
+n300,300,oligodendrocyte,B_r2_deg,-0.622753,-0.839840,-0.116159,0.723680,6,3,sensitive,fail
+n300,300,oligodendrocyte,B_R_all,0.778387,0.743192,0.803768,0.060576,9,2,sensitive,fail
+n300,300,oligodendrocyte,B_R_deg,0.756034,0.720466,0.810128,0.089662,7,3,sensitive,fail
+n300,300,oligodendrocyte,C_r2_all,0.841403,0.841403,0.841403,0.000000,0,0,not sensitive,fail
+n300,300,oligodendrocyte,C_r2_deg,0.654607,0.654607,0.654607,0.000000,0,0,not sensitive,fail
+n300,300,oligodendrocyte,C_R_all,0.922815,0.922815,0.922815,0.000000,0,0,not sensitive,fail
+n300,300,oligodendrocyte,C_R_deg,0.830612,0.830612,0.830612,0.000000,0,0,not sensitive,fail
+n300,300,oligodendrocyte,BminusC_r2_deg,-1.277360,-1.494446,-0.770766,0.723680,6,3,sensitive,fail
+n300,300,oligodendrocyte,BminusC_R_deg,-0.074578,-0.110146,-0.020484,0.089662,7,3,sensitive,fail
+n400,400,tumour,reconstruction,0.382512,0.365254,0.428492,0.063238,6,2,sensitive,fail
+n400,400,tumour,A_r2_all,-16.316319,-20.866308,-11.876151,8.990157,7,2,sensitive,fail
+n400,400,tumour,A_r2_deg,-4.853569,-7.197150,-3.192811,4.004339,7,1,sensitive,fail
+n400,400,tumour,A_R_all,0.389329,0.360358,0.432474,0.072116,8,2,sensitive,fail
+n400,400,tumour,A_R_deg,0.431650,0.371028,0.518020,0.146991,8,6,sensitive,fail
+n400,400,tumour,B_r2_all,-16.256057,-20.694845,-11.608633,9.086213,7,2,sensitive,fail
+n400,400,tumour,B_r2_deg,-5.006098,-7.227552,-3.389506,3.838046,7,1,sensitive,fail
+n400,400,tumour,B_R_all,0.325538,0.300065,0.360134,0.060069,8,2,sensitive,fail
+n400,400,tumour,B_R_deg,0.206927,0.149891,0.272211,0.122321,8,6,sensitive,fail
+n400,400,tumour,C_r2_all,0.622938,0.622938,0.622938,0.000000,0,0,not sensitive,fail
+n400,400,tumour,C_r2_deg,0.161612,0.161612,0.161612,0.000000,0,0,not sensitive,fail
+n400,400,tumour,C_R_all,0.797700,0.797700,0.797700,0.000000,0,0,not sensitive,fail
+n400,400,tumour,C_R_deg,0.492735,0.492735,0.492735,0.000000,0,0,not sensitive,fail
+n400,400,tumour,BminusC_r2_deg,-5.167710,-7.389164,-3.551118,3.838046,7,1,sensitive,fail
+n400,400,tumour,BminusC_R_deg,-0.285807,-0.342844,-0.220523,0.122321,8,6,sensitive,fail
+n400,400,oligodendrocyte,reconstruction,0.647176,0.613274,0.693409,0.080136,7,2,sensitive,fail
+n400,400,oligodendrocyte,A_r2_all,-8.326404,-10.542467,-5.802644,4.739823,7,2,sensitive,fail
+n400,400,oligodendrocyte,A_r2_deg,-4.277841,-6.069480,-3.118615,2.950864,8,2,sensitive,fail
+n400,400,oligodendrocyte,A_R_all,0.627719,0.598732,0.689803,0.091071,7,2,sensitive,fail
+n400,400,oligodendrocyte,A_R_deg,0.743186,0.706487,0.782692,0.076205,7,2,sensitive,fail
+n400,400,oligodendrocyte,B_r2_all,-8.429295,-10.774070,-6.023842,4.750228,7,2,sensitive,fail
+n400,400,oligodendrocyte,B_r2_deg,-4.258725,-5.622024,-3.033200,2.588824,8,2,sensitive,fail
+n400,400,oligodendrocyte,B_R_all,0.583524,0.552671,0.629332,0.076661,7,2,sensitive,fail
+n400,400,oligodendrocyte,B_R_deg,0.658624,0.625648,0.694681,0.069033,7,3,sensitive,fail
+n400,400,oligodendrocyte,C_r2_all,0.840257,0.840257,0.840257,0.000000,0,0,not sensitive,fail
+n400,400,oligodendrocyte,C_r2_deg,0.625494,0.625494,0.625494,0.000000,0,0,not sensitive,fail
+n400,400,oligodendrocyte,C_R_all,0.921931,0.921931,0.921931,0.000000,0,0,not sensitive,fail
+n400,400,oligodendrocyte,C_R_deg,0.815719,0.815719,0.815719,0.000000,0,0,not sensitive,fail
+n400,400,oligodendrocyte,BminusC_r2_deg,-4.884219,-6.247518,-3.658694,2.588824,8,2,sensitive,fail
+n400,400,oligodendrocyte,BminusC_R_deg,-0.157095,-0.190071,-0.121038,0.069033,7,3,sensitive,fail
+n500,500,tumour,reconstruction,0.721513,0.670825,0.789527,0.118702,6,2,sensitive,mixed
+n500,500,tumour,A_r2_all,-1.480906,-1.892219,-0.945127,0.947091,5,2,sensitive,mixed
+n500,500,tumour,A_r2_deg,-0.111819,-0.297644,0.077637,0.375280,3,8,sensitive,mixed
+n500,500,tumour,A_R_all,0.696797,0.648499,0.750830,0.102331,6,2,sensitive,mixed
+n500,500,tumour,A_R_deg,0.809758,0.770303,0.828171,0.057869,3,7,sensitive,mixed
+n500,500,tumour,B_r2_all,-1.787111,-2.167355,-1.222995,0.944361,5,2,sensitive,mixed
+n500,500,tumour,B_r2_deg,-0.769769,-0.973733,-0.615256,0.358477,3,7,sensitive,mixed
+n500,500,tumour,B_R_all,0.630272,0.586295,0.681285,0.094991,6,2,sensitive,mixed
+n500,500,tumour,B_R_deg,0.526464,0.488282,0.560407,0.072125,3,1,sensitive,mixed
+n500,500,tumour,C_r2_all,0.587001,0.587001,0.587001,0.000000,0,0,not sensitive,mixed
+n500,500,tumour,C_r2_deg,-0.044151,-0.044151,-0.044151,0.000000,0,0,not sensitive,mixed
+n500,500,tumour,C_R_all,0.789621,0.789621,0.789621,0.000000,0,0,not sensitive,mixed
+n500,500,tumour,C_R_deg,0.387348,0.387348,0.387348,0.000000,0,0,not sensitive,mixed
+n500,500,tumour,BminusC_r2_deg,-0.725618,-0.929583,-0.571105,0.358477,3,7,sensitive,mixed
+n500,500,tumour,BminusC_R_deg,0.139117,0.100935,0.173059,0.072125,3,1,sensitive,mixed
+n500,500,oligodendrocyte,reconstruction,0.819909,0.792328,0.857197,0.064869,6,7,sensitive,mixed
+n500,500,oligodendrocyte,A_r2_all,-0.208359,-0.392865,0.041499,0.434364,6,2,sensitive,mixed
+n500,500,oligodendrocyte,A_r2_deg,0.334066,0.159357,0.513901,0.354544,4,2,sensitive,mixed
+n500,500,oligodendrocyte,A_R_all,0.782877,0.733400,0.817528,0.084128,6,8,sensitive,mixed
+n500,500,oligodendrocyte,A_R_deg,0.828564,0.777354,0.873500,0.096147,4,7,sensitive,mixed
+n500,500,oligodendrocyte,B_r2_all,-0.451509,-0.612517,-0.173393,0.439124,5,2,sensitive,mixed
+n500,500,oligodendrocyte,B_r2_deg,0.017089,-0.180662,0.196885,0.377547,4,2,sensitive,mixed
+n500,500,oligodendrocyte,B_R_all,0.704774,0.673761,0.750563,0.076802,1,7,sensitive,mixed
+n500,500,oligodendrocyte,B_R_deg,0.664115,0.615418,0.717084,0.101666,4,7,sensitive,mixed
+n500,500,oligodendrocyte,C_r2_all,0.821071,0.821071,0.821071,0.000000,0,0,not sensitive,mixed
+n500,500,oligodendrocyte,C_r2_deg,0.513948,0.513948,0.513948,0.000000,0,0,not sensitive,mixed
+n500,500,oligodendrocyte,C_R_all,0.913773,0.913773,0.913773,0.000000,0,0,not sensitive,mixed
+n500,500,oligodendrocyte,C_R_deg,0.759007,0.759007,0.759007,0.000000,0,0,not sensitive,mixed
+n500,500,oligodendrocyte,BminusC_r2_deg,-0.496858,-0.694609,-0.317063,0.377547,4,2,sensitive,mixed
+n500,500,oligodendrocyte,BminusC_R_deg,-0.094892,-0.143589,-0.041923,0.101666,4,7,sensitive,mixed
+n600,600,tumour,reconstruction,0.744351,0.697545,0.790438,0.092893,5,0,sensitive,mixed
+n600,600,tumour,A_r2_all,-1.948307,-2.464237,-1.360795,1.103442,5,0,sensitive,mixed
+n600,600,tumour,A_r2_deg,-0.855403,-1.804809,-0.227251,1.577558,7,3,sensitive,mixed
+n600,600,tumour,A_R_all,0.709739,0.650860,0.767111,0.116251,5,0,sensitive,mixed
+n600,600,tumour,A_R_deg,0.659361,0.564647,0.744355,0.179708,7,3,sensitive,mixed
+n600,600,tumour,B_r2_all,-2.388488,-2.892352,-1.782590,1.109762,8,0,sensitive,mixed
+n600,600,tumour,B_r2_deg,-1.520804,-2.538506,-0.858004,1.680502,7,3,sensitive,mixed
+n600,600,tumour,B_R_all,0.660257,0.610184,0.716088,0.105904,5,0,sensitive,mixed
+n600,600,tumour,B_R_deg,0.445620,0.364774,0.530243,0.165469,7,0,sensitive,mixed
+n600,600,tumour,C_r2_all,0.575853,0.575853,0.575853,0.000000,0,0,not sensitive,mixed
+n600,600,tumour,C_r2_deg,-0.126316,-0.126316,-0.126316,0.000000,0,0,not sensitive,mixed
+n600,600,tumour,C_R_all,0.794784,0.794784,0.794784,0.000000,0,0,not sensitive,mixed
+n600,600,tumour,C_R_deg,0.379508,0.379508,0.379508,0.000000,0,0,not sensitive,mixed
+n600,600,tumour,BminusC_r2_deg,-1.394488,-2.412190,-0.731688,1.680502,7,3,sensitive,mixed
+n600,600,tumour,BminusC_R_deg,0.066112,-0.014734,0.150735,0.165469,7,0,sensitive,mixed
+n600,600,oligodendrocyte,reconstruction,0.841165,0.803188,0.865314,0.062127,5,0,sensitive,mixed
+n600,600,oligodendrocyte,A_r2_all,-0.651048,-0.988393,-0.353247,0.635146,8,0,sensitive,mixed
+n600,600,oligodendrocyte,A_r2_deg,0.048308,-0.204364,0.255700,0.460064,8,2,sensitive,mixed
+n600,600,oligodendrocyte,A_R_all,0.793934,0.763544,0.828125,0.064580,6,0,sensitive,mixed
+n600,600,oligodendrocyte,A_R_deg,0.822705,0.790573,0.856159,0.065585,6,2,sensitive,mixed
+n600,600,oligodendrocyte,B_r2_all,-0.936202,-1.240065,-0.601670,0.638395,5,0,sensitive,mixed
+n600,600,oligodendrocyte,B_r2_deg,-0.222438,-0.459978,-0.037483,0.422495,8,0,sensitive,mixed
+n600,600,oligodendrocyte,B_R_all,0.743957,0.706227,0.771458,0.065231,5,1,sensitive,mixed
+n600,600,oligodendrocyte,B_R_deg,0.720447,0.691731,0.748230,0.056499,6,2,sensitive,mixed
+n600,600,oligodendrocyte,C_r2_all,0.819845,0.819845,0.819845,0.000000,0,0,not sensitive,mixed
+n600,600,oligodendrocyte,C_r2_deg,0.502801,0.502801,0.502801,0.000000,0,0,not sensitive,mixed
+n600,600,oligodendrocyte,C_R_all,0.913643,0.913643,0.913643,0.000000,0,0,not sensitive,mixed
+n600,600,oligodendrocyte,C_R_deg,0.759276,0.759276,0.759276,0.000000,0,0,not sensitive,mixed
+n600,600,oligodendrocyte,BminusC_r2_deg,-0.725239,-0.962779,-0.540284,0.422495,8,0,sensitive,mixed
+n600,600,oligodendrocyte,BminusC_R_deg,-0.038829,-0.067545,-0.011046,0.056499,6,2,sensitive,mixed
+n700,700,tumour,reconstruction,0.876251,0.861632,0.897583,0.035951,4,2,sensitive,pass
+n700,700,tumour,A_r2_all,-0.443447,-0.648061,-0.199130,0.448930,8,2,sensitive,pass
+n700,700,tumour,A_r2_deg,0.286122,0.162194,0.549528,0.387333,6,2,sensitive,pass
+n700,700,tumour,A_R_all,0.831718,0.817367,0.858853,0.041486,9,2,sensitive,pass
+n700,700,tumour,A_R_deg,0.814596,0.768136,0.908676,0.140540,6,2,sensitive,pass
+n700,700,tumour,B_r2_all,-0.789136,-0.962326,-0.498590,0.463736,8,2,sensitive,pass
+n700,700,tumour,B_r2_deg,-0.291389,-0.422031,0.029263,0.451294,9,2,sensitive,pass
+n700,700,tumour,B_R_all,0.767090,0.751189,0.793476,0.042287,9,2,sensitive,pass
+n700,700,tumour,B_R_deg,0.558934,0.516929,0.660832,0.143903,6,2,sensitive,pass
+n700,700,tumour,C_r2_all,0.626849,0.626849,0.626849,0.000000,0,0,not sensitive,pass
+n700,700,tumour,C_r2_deg,-0.080359,-0.080359,-0.080359,0.000000,0,0,not sensitive,pass
+n700,700,tumour,C_R_all,0.823648,0.823648,0.823648,0.000000,0,0,not sensitive,pass
+n700,700,tumour,C_R_deg,0.438946,0.438946,0.438946,0.000000,0,0,not sensitive,pass
+n700,700,tumour,BminusC_r2_deg,-0.211029,-0.341672,0.109622,0.451294,9,2,sensitive,pass
+n700,700,tumour,BminusC_R_deg,0.119988,0.077983,0.221886,0.143903,6,2,sensitive,pass
+n700,700,oligodendrocyte,reconstruction,0.934179,0.926308,0.943559,0.017251,6,2,not sensitive,pass
+n700,700,oligodendrocyte,A_r2_all,-0.037082,-0.185870,0.086946,0.272816,8,2,sensitive,pass
+n700,700,oligodendrocyte,A_r2_deg,0.287924,0.180052,0.405381,0.225330,8,0,sensitive,pass
+n700,700,oligodendrocyte,A_R_all,0.897345,0.884020,0.910922,0.026902,6,2,sensitive,pass
+n700,700,oligodendrocyte,A_R_deg,0.873243,0.859595,0.887107,0.027512,8,3,sensitive,pass
+n700,700,oligodendrocyte,B_r2_all,-0.287420,-0.453254,-0.137406,0.315849,8,2,sensitive,pass
+n700,700,oligodendrocyte,B_r2_deg,0.004078,-0.132623,0.082943,0.215567,8,0,sensitive,pass
+n700,700,oligodendrocyte,B_R_all,0.846492,0.832881,0.863617,0.030736,6,2,sensitive,pass
+n700,700,oligodendrocyte,B_R_deg,0.769948,0.756423,0.781732,0.025309,8,3,sensitive,pass
+n700,700,oligodendrocyte,C_r2_all,0.816154,0.816154,0.816154,0.000000,0,0,not sensitive,pass
+n700,700,oligodendrocyte,C_r2_deg,0.481621,0.481621,0.481621,0.000000,0,0,not sensitive,pass
+n700,700,oligodendrocyte,C_R_all,0.911720,0.911720,0.911720,0.000000,0,0,not sensitive,pass
+n700,700,oligodendrocyte,C_R_deg,0.739933,0.739933,0.739933,0.000000,0,0,not sensitive,pass
+n700,700,oligodendrocyte,BminusC_r2_deg,-0.477542,-0.614244,-0.398677,0.215567,8,0,sensitive,pass
+n700,700,oligodendrocyte,BminusC_R_deg,0.030015,0.016490,0.041800,0.025309,8,3,sensitive,pass
+n800,800,tumour,reconstruction,0.894134,0.884504,0.912912,0.028408,8,6,sensitive,pass
+n800,800,tumour,A_r2_all,-0.630022,-0.804449,-0.399661,0.404788,8,6,sensitive,pass
+n800,800,tumour,A_r2_deg,0.333939,0.232961,0.448451,0.215490,8,6,sensitive,pass
+n800,800,tumour,A_R_all,0.855345,0.845007,0.877271,0.032264,8,6,sensitive,pass
+n800,800,tumour,A_R_deg,0.886163,0.868723,0.911742,0.043019,8,6,sensitive,pass
+n800,800,tumour,B_r2_all,-0.973947,-1.103121,-0.779431,0.323690,8,6,sensitive,pass
+n800,800,tumour,B_r2_deg,-0.258858,-0.316862,-0.173657,0.143205,3,6,sensitive,pass
+n800,800,tumour,B_R_all,0.794404,0.787561,0.806999,0.019438,7,6,not sensitive,pass
+n800,800,tumour,B_R_deg,0.658577,0.640012,0.673099,0.033087,3,6,sensitive,pass
+n800,800,tumour,C_r2_all,0.640978,0.640978,0.640978,0.000000,0,0,not sensitive,pass
+n800,800,tumour,C_r2_deg,-0.119065,-0.119065,-0.119065,0.000000,0,0,not sensitive,pass
+n800,800,tumour,C_R_all,0.833205,0.833205,0.833205,0.000000,0,0,not sensitive,pass
+n800,800,tumour,C_R_deg,0.427899,0.427899,0.427899,0.000000,0,0,not sensitive,pass
+n800,800,tumour,BminusC_r2_deg,-0.139793,-0.197797,-0.054592,0.143205,3,6,sensitive,pass
+n800,800,tumour,BminusC_R_deg,0.230678,0.212113,0.245200,0.033087,3,6,sensitive,pass
+n800,800,oligodendrocyte,reconstruction,0.940629,0.936430,0.945630,0.009200,8,6,not sensitive,pass
+n800,800,oligodendrocyte,A_r2_all,-0.257971,-0.367712,-0.049259,0.318452,7,6,sensitive,pass
+n800,800,oligodendrocyte,A_r2_deg,0.244179,0.171223,0.401507,0.230284,7,6,sensitive,pass
+n800,800,oligodendrocyte,A_R_all,0.902520,0.897191,0.907908,0.010716,2,6,not sensitive,pass
+n800,800,oligodendrocyte,A_R_deg,0.889289,0.883288,0.901772,0.018484,0,6,not sensitive,pass
+n800,800,oligodendrocyte,B_r2_all,-0.538412,-0.641825,-0.313460,0.328365,7,6,sensitive,pass
+n800,800,oligodendrocyte,B_r2_deg,-0.096200,-0.215711,0.080926,0.296637,0,6,sensitive,pass
+n800,800,oligodendrocyte,B_R_all,0.862065,0.854635,0.868073,0.013438,2,1,not sensitive,pass
+n800,800,oligodendrocyte,B_R_deg,0.789828,0.784177,0.797991,0.013814,2,7,not sensitive,pass
+n800,800,oligodendrocyte,C_r2_all,0.815491,0.815491,0.815491,0.000000,0,0,not sensitive,pass
+n800,800,oligodendrocyte,C_r2_deg,0.458411,0.458411,0.458411,0.000000,0,0,not sensitive,pass
+n800,800,oligodendrocyte,C_R_all,0.911924,0.911924,0.911924,0.000000,0,0,not sensitive,pass
+n800,800,oligodendrocyte,C_R_deg,0.731738,0.731738,0.731738,0.000000,0,0,not sensitive,pass
+n800,800,oligodendrocyte,BminusC_r2_deg,-0.554611,-0.674122,-0.377485,0.296637,0,6,sensitive,pass
+n800,800,oligodendrocyte,BminusC_R_deg,0.058090,0.052438,0.066253,0.013814,2,7,not sensitive,pass
+n900,900,tumour,reconstruction,0.778974,0.769664,0.789927,0.020263,1,6,sensitive,fail
+n900,900,tumour,A_r2_all,-1359.321327,-1455.354370,-1236.850598,218.503772,1,0,sensitive,fail
+n900,900,tumour,A_r2_deg,-2386.845859,-2557.447705,-2185.223010,372.224695,6,0,sensitive,fail
+n900,900,tumour,A_R_all,0.645478,0.630795,0.665755,0.034960,1,6,sensitive,fail
+n900,900,tumour,A_R_deg,0.164374,0.126293,0.216086,0.089794,1,6,sensitive,fail
+n900,900,tumour,B_r2_all,-1394.305660,-1492.566406,-1269.595752,222.970654,1,0,sensitive,fail
+n900,900,tumour,B_r2_deg,-2441.260493,-2611.995923,-2236.323975,375.671948,6,0,sensitive,fail
+n900,900,tumour,B_R_all,0.644532,0.630348,0.664701,0.034353,1,6,sensitive,fail
+n900,900,tumour,B_R_deg,0.163963,0.127312,0.214590,0.087278,1,6,sensitive,fail
+n900,900,tumour,C_r2_all,0.647696,0.647696,0.647696,0.000000,0,0,not sensitive,fail
+n900,900,tumour,C_r2_deg,-0.162648,-0.162648,-0.162648,0.000000,0,0,not sensitive,fail
+n900,900,tumour,C_R_all,0.837123,0.837123,0.837123,0.000000,0,0,not sensitive,fail
+n900,900,tumour,C_R_deg,0.408631,0.408631,0.408631,0.000000,0,0,not sensitive,fail
+n900,900,tumour,BminusC_r2_deg,-2441.097845,-2611.833275,-2236.161326,375.671948,6,0,sensitive,fail
+n900,900,tumour,BminusC_R_deg,-0.244668,-0.281319,-0.194041,0.087278,1,6,sensitive,fail
+n900,900,oligodendrocyte,reconstruction,0.450099,0.435062,0.463863,0.028801,2,0,sensitive,fail
+n900,900,oligodendrocyte,A_r2_all,-679.019209,-729.158118,-611.409521,117.748596,1,0,sensitive,fail
+n900,900,oligodendrocyte,A_r2_deg,-1037.923456,-1122.592603,-911.883984,210.708618,1,0,sensitive,fail
+n900,900,oligodendrocyte,A_R_all,0.304136,0.287011,0.320685,0.033675,2,6,sensitive,fail
+n900,900,oligodendrocyte,A_R_deg,-0.346941,-0.377451,-0.307749,0.069703,2,6,sensitive,fail
+n900,900,oligodendrocyte,B_r2_all,-701.397513,-748.362085,-638.219824,110.142261,1,0,sensitive,fail
+n900,900,oligodendrocyte,B_r2_deg,-1062.716652,-1142.553235,-939.882214,202.671021,1,0,sensitive,fail
+n900,900,oligodendrocyte,B_R_all,0.309811,0.291953,0.323625,0.031673,2,6,sensitive,fail
+n900,900,oligodendrocyte,B_R_deg,-0.341967,-0.374410,-0.307726,0.066684,2,6,sensitive,fail
+n900,900,oligodendrocyte,C_r2_all,0.826687,0.826687,0.826687,0.000000,0,0,not sensitive,fail
+n900,900,oligodendrocyte,C_r2_deg,0.442668,0.442668,0.442668,0.000000,0,0,not sensitive,fail
+n900,900,oligodendrocyte,C_R_all,0.917170,0.917170,0.917170,0.000000,0,0,not sensitive,fail
+n900,900,oligodendrocyte,C_R_deg,0.723351,0.723351,0.723351,0.000000,0,0,not sensitive,fail
+n900,900,oligodendrocyte,BminusC_r2_deg,-1063.159320,-1142.995903,-940.324883,202.671021,1,0,sensitive,fail
+n900,900,oligodendrocyte,BminusC_R_deg,-1.065318,-1.097761,-1.031077,0.066684,2,6,sensitive,fail
+n1000,1000,tumour,reconstruction,-0.006044,-0.029534,0.027170,0.056704,0,2,sensitive,fail
+n1000,1000,tumour,A_r2_all,-110527.273281,-111548.307813,-108866.304688,2682.003125,4,2,sensitive,fail
+n1000,1000,tumour,A_r2_deg,-23623.345078,-24220.993555,-22779.274805,1441.718750,8,6,sensitive,fail
+n1000,1000,tumour,A_R_all,0.000459,-0.023387,0.032244,0.055631,9,2,sensitive,fail
+n1000,1000,tumour,A_R_deg,0.034594,-0.169075,0.210404,0.379479,8,6,sensitive,fail
+n1000,1000,tumour,B_r2_all,-110527.291406,-111548.329687,-108866.320312,2682.009375,4,2,sensitive,fail
+n1000,1000,tumour,B_r2_deg,-23623.359062,-24221.001367,-22779.292773,1441.708594,8,6,sensitive,fail
+n1000,1000,tumour,B_R_all,0.000459,-0.023387,0.032244,0.055631,9,2,sensitive,fail
+n1000,1000,tumour,B_R_deg,0.034596,-0.169073,0.210406,0.379479,8,6,sensitive,fail
+n1000,1000,tumour,C_r2_all,0.668508,0.668508,0.668508,0.000000,0,0,not sensitive,fail
+n1000,1000,tumour,C_r2_deg,-0.106640,-0.106640,-0.106640,0.000000,0,0,not sensitive,fail
+n1000,1000,tumour,C_R_all,0.845052,0.845052,0.845052,0.000000,0,0,not sensitive,fail
+n1000,1000,tumour,C_R_deg,0.432453,0.432453,0.432453,0.000000,0,0,not sensitive,fail
+n1000,1000,tumour,BminusC_r2_deg,-23623.252422,-24220.894727,-22779.186133,1441.708594,8,6,sensitive,fail
+n1000,1000,tumour,BminusC_R_deg,-0.397858,-0.601527,-0.222047,0.379479,8,6,sensitive,fail
+n1000,1000,oligodendrocyte,reconstruction,-0.010790,-0.040064,0.052732,0.092796,4,2,sensitive,fail
+n1000,1000,oligodendrocyte,A_r2_all,-58423.356562,-59011.891406,-57526.517188,1485.374219,4,2,sensitive,fail
+n1000,1000,oligodendrocyte,A_r2_deg,-12668.229824,-13034.474609,-12264.620312,769.854297,2,6,sensitive,fail
+n1000,1000,oligodendrocyte,A_R_all,-0.001332,-0.031222,0.051819,0.083041,4,2,sensitive,fail
+n1000,1000,oligodendrocyte,A_R_deg,0.016817,-0.092357,0.268464,0.360822,0,6,sensitive,fail
+n1000,1000,oligodendrocyte,B_r2_all,-58374.671562,-58915.510938,-57495.319531,1420.191406,4,2,sensitive,fail
+n1000,1000,oligodendrocyte,B_r2_deg,-12618.454102,-13040.989453,-12225.029492,815.959961,2,6,sensitive,fail
+n1000,1000,oligodendrocyte,B_R_all,-0.004956,-0.036206,0.060647,0.096853,4,2,sensitive,fail
+n1000,1000,oligodendrocyte,B_R_deg,0.019909,-0.088417,0.269555,0.357972,3,6,sensitive,fail
+n1000,1000,oligodendrocyte,C_r2_all,0.826402,0.826402,0.826402,0.000000,0,0,not sensitive,fail
+n1000,1000,oligodendrocyte,C_r2_deg,0.407785,0.407785,0.407785,0.000000,0,0,not sensitive,fail
+n1000,1000,oligodendrocyte,C_R_all,0.917083,0.917083,0.917083,0.000000,0,0,not sensitive,fail
+n1000,1000,oligodendrocyte,C_R_deg,0.709773,0.709773,0.709773,0.000000,0,0,not sensitive,fail
+n1000,1000,oligodendrocyte,BminusC_r2_deg,-12618.861887,-13041.397238,-12225.437277,815.959961,2,6,sensitive,fail
+n1000,1000,oligodendrocyte,BminusC_R_deg,-0.689864,-0.798190,-0.440218,0.357972,3,6,sensitive,fail
+g2000,2000,tumour,reconstruction,0.433321,0.427559,0.440506,0.012946,2,6,not sensitive,fail
+g2000,2000,tumour,B_R_all,0.390161,0.384528,0.394701,0.010172,1,8,not sensitive,fail
+g2000,2000,oligodendrocyte,reconstruction,0.515101,0.501801,0.524254,0.022454,1,7,sensitive,fail
+g2000,2000,oligodendrocyte,B_R_all,0.453807,0.440067,0.462172,0.022106,1,4,sensitive,fail

@@ -1,0 +1,605 @@
+diff --git a/Squidiff/MLPModel.py b/Squidiff/MLPModel.py
+index 9374c47..2632e5e 100644
+--- a/Squidiff/MLPModel.py
++++ b/Squidiff/MLPModel.py
+@@ -1,3 +1,11 @@
++# -*- coding: utf-8 -*-
++# Modified from SiyuHe's Squidiff MLPModel.py
++# CHANGE LOG:
++#   (Stage 1, AdaLN-Zero) AdaLNMLPBlock added; toggled by use_adaln (default False).
++#   (Change A, cell-line embedding) EncoderMLPModel gains n_cell_lines/cell_emb_dim;
++#     MLPModel passes cell_id from model_kwargs to the encoder. Backward-compatible:
++#     n_cell_lines=None reproduces the original model exactly.
++
+ from abc import abstractmethod
+ 
+ import math
+@@ -16,6 +24,7 @@ from .nn import (
+     timestep_embedding,
+ )
+ 
++
+ class TimestepBlock(nn.Module):
+     """
+     Any module where forward() takes timestep embeddings as a second argument.
+@@ -26,15 +35,15 @@ class TimestepBlock(nn.Module):
+         """
+         Apply the module to `x` given `emb` timestep embeddings.
+         """
+-        
+-        
++
+ 
+ class MLPBlock(TimestepBlock):
+     """
+-    Basic MLP block with an optional timestep embedding.
++    Basic MLP block with an optional timestep embedding. (ORIGINAL - unchanged.)
++    Used when use_adaln=False, i.e. the baseline that reproduces training_2.
+     """
+ 
+-    def __init__(self, input_dim, output_dim, time_embed_dim=None, latent_dim = None):
++    def __init__(self, input_dim, output_dim, time_embed_dim=None, latent_dim=None):
+         super().__init__()
+         self.fc1 = nn.Linear(input_dim, output_dim)
+         self.fc2 = nn.Linear(output_dim, output_dim)
+@@ -45,18 +54,79 @@ class MLPBlock(TimestepBlock):
+             self.time_dense = nn.Linear(time_embed_dim, output_dim)
+         if latent_dim is not None:
+             self.zsem_dense = nn.Linear(latent_dim, output_dim)
+-    
++
+     def forward(self, x, emb, z_sem):
+-        
+-        h = F.silu(self.layer_norm1(self.fc1(x))) 
+-        if ((emb is not None)&(z_sem is None)):
++        h = F.silu(self.layer_norm1(self.fc1(x)))
++        if ((emb is not None) & (z_sem is None)):
+             h = h + self.time_dense(emb)
+-        elif ((emb is not None)&(z_sem is not None)):
+-            h = h + self.time_dense(emb)+self.zsem_dense(z_sem)
++        elif ((emb is not None) & (z_sem is not None)):
++            h = h + self.time_dense(emb) + self.zsem_dense(z_sem)
+         h = F.silu(self.layer_norm2(self.fc2(h)))
+         return h
+-    
+-    
++
++
++class AdaLNMLPBlock(TimestepBlock):
++    """
++    AdaLN-Zero conditioned MLP block (DiT-style; Peebles & Xie, ICCV 2023),
++    adapted to 1-D single-cell gene vectors (gated FiLM with zero-init + residual).
++    Not used unless use_adaln=True.
++    """
++
++    def __init__(self, dim, time_embed_dim=None, latent_dim=None):
++        super().__init__()
++        self.dim = dim
++        self.time_embed_dim = time_embed_dim
++        self.latent_dim = latent_dim
++
++        self.fc1 = nn.Linear(dim, dim)
++        self.fc2 = nn.Linear(dim, dim)
++
++        self.norm1 = nn.LayerNorm(dim, elementwise_affine=False)
++        self.norm2 = nn.LayerNorm(dim, elementwise_affine=False)
++
++        if time_embed_dim is not None:
++            self.time_dense = nn.Linear(time_embed_dim, dim)
++        if latent_dim is not None:
++            self.zsem_dense = nn.Linear(latent_dim, dim)
++
++        self.adaLN_modulation = nn.Sequential(
++            nn.SiLU(),
++            nn.Linear(dim, 6 * dim),
++        )
++        nn.init.zeros_(self.adaLN_modulation[-1].weight)
++        nn.init.zeros_(self.adaLN_modulation[-1].bias)
++
++    def _build_cond(self, emb, z_sem):
++        c = None
++        if (emb is not None) and (self.time_embed_dim is not None):
++            c = self.time_dense(emb)
++        if (z_sem is not None) and (self.latent_dim is not None):
++            z = self.zsem_dense(z_sem)
++            c = z if c is None else (c + z)
++        if c is None:
++            c = th.zeros(emb.shape[0] if emb is not None else z_sem.shape[0],
++                         self.dim, device=self.fc1.weight.device,
++                         dtype=self.fc1.weight.dtype)
++        return c
++
++    @staticmethod
++    def _modulate(h, shift, scale):
++        return h * (1 + scale) + shift
++
++    def forward(self, x, emb, z_sem):
++        c = self._build_cond(emb, z_sem)
++        (shift1, scale1, gate1,
++         shift2, scale2, gate2) = self.adaLN_modulation(c).chunk(6, dim=1)
++
++        h = self._modulate(self.norm1(x), shift1, scale1)
++        h = F.silu(self.fc1(h))
++        x = x + gate1 * h
++
++        h = self._modulate(self.norm2(x), shift2, scale2)
++        h = F.silu(self.fc2(h))
++        x = x + gate2 * h
++
++        return x
+ 
+ 
+ class TimestepEmbedSequential(nn.Sequential, TimestepBlock):
+@@ -66,42 +136,44 @@ class TimestepEmbedSequential(nn.Sequential, TimestepBlock):
+     """
+ 
+     def forward(self, x, emb, z_sem):
+-        
+         for layer in self:
+-            
+-            
+             if isinstance(layer, TimestepBlock):
+                 x = layer(x, emb, z_sem)
+             else:
+                 x = layer(x)
+         return x
+ 
++
+ class MLPModel(nn.Module):
+     """
+     MLP model for single-cell RNA-seq data with timestep embedding.
++    use_adaln selects AdaLNMLPBlock (True) or the original MLPBlock (False).
++    n_cell_lines (if set) adds a cell-line context embedding in the encoder.
+     """
+ 
+-    def __init__(self, 
+-                 gene_size, 
+-                 output_dim, 
+-                 num_layers, 
++    def __init__(self,
++                 gene_size,
++                 output_dim,
++                 num_layers,
+                  hidden_sizes=2048,
+                  time_pos_dim=2048,
+-                 num_classes = None,
++                 num_classes=None,
+                  latent_dim=60,
+                  use_checkpoint=False,
+-                 use_fp16 = False,
+-                 use_scale_shift_norm =False,
++                 use_fp16=False,
++                 use_scale_shift_norm=False,
+                  dropout=0,
+                  time_embed_dim=2048,
+                  use_encoder=False,
+-                 use_drug_structure = False,
+-                 drug_dimension = 1024,
++                 use_drug_structure=False,
++                 drug_dimension=1024,
+                  comb_num=1,
+-                 
+-                ):
++                 use_adaln=False,
++                 n_cell_lines=None,
++                 cell_emb_dim=32,
++                 ):
+         super().__init__()
+-        
++
+         self.use_encoder = use_encoder
+         self.time_embed_dim = time_embed_dim
+         self.latent_dim = latent_dim
+@@ -109,10 +181,14 @@ class MLPModel(nn.Module):
+         self.hidden_sizes = hidden_sizes
+         self.num_classes = num_classes
+         self.drug_dimension = drug_dimension
+-        if use_encoder: 
+-            self.encoder = EncoderMLPModel(gene_size,self.hidden_sizes, self.num_classes, use_drug_structure, self.drug_dimension, comb_num)
+-        
+-        
++        self.use_adaln = use_adaln
++        self.n_cell_lines = n_cell_lines
++
++        if use_encoder:
++            self.encoder = EncoderMLPModel(gene_size, self.hidden_sizes, self.num_classes,
++                                           use_drug_structure, self.drug_dimension, comb_num,
++                                           n_cell_lines=n_cell_lines, cell_emb_dim=cell_emb_dim)
++
+         if time_embed_dim is not None:
+             self.time_embed = nn.Sequential(
+                 nn.Linear(time_pos_dim, time_embed_dim),
+@@ -120,40 +196,47 @@ class MLPModel(nn.Module):
+                 nn.Linear(time_embed_dim, time_embed_dim),
+             )
+ 
+-        if self.use_encoder: 
+-            layers = []
+-            for _ in range(num_layers):
+-                layers.append(MLPBlock(hidden_sizes, hidden_sizes, time_embed_dim, latent_dim))
+-            self.mlp_blocks = TimestepEmbedSequential(*layers)
+-        else:
+-            layers = []
+-            for _ in range(num_layers):
+-                layers.append(MLPBlock(hidden_sizes, hidden_sizes, time_embed_dim))
+-            self.mlp_blocks = TimestepEmbedSequential(*layers)
+-        
++        def make_block():
++            if self.use_adaln:
++                return AdaLNMLPBlock(
++                    dim=hidden_sizes,
++                    time_embed_dim=time_embed_dim,
++                    latent_dim=(latent_dim if use_encoder else None),
++                )
++            else:
++                if use_encoder:
++                    return MLPBlock(hidden_sizes, hidden_sizes, time_embed_dim, latent_dim)
++                else:
++                    return MLPBlock(hidden_sizes, hidden_sizes, time_embed_dim)
++
++        layers = [make_block() for _ in range(num_layers)]
++        self.mlp_blocks = TimestepEmbedSequential(*layers)
++
+         self.input_layer = nn.Linear(gene_size, hidden_sizes)
+         self.output_layer = nn.Linear(hidden_sizes, output_dim)
+-        
++
+     def forward(self, x, timesteps=None, **model_kwargs):
+-        
+-        
++
+         if self.time_embed is not None and timesteps is not None:
+-            
+             emb = self.time_embed(timestep_embedding(timesteps, self.hidden_sizes))
+-            
+         else:
+             emb = None
+-            
+-        if self.use_encoder: 
++
++        if self.use_encoder:
++            cell_id   = model_kwargs.get('cell_id', None)
++            drug_dose = model_kwargs.get('drug_dose', None)   # GBM: optional (no fingerprint)
+             if 'z_mod' in model_kwargs.keys():
+                 z_sem = model_kwargs['z_mod']
+             elif self.num_classes is None:
+-                z_sem = self.encoder(model_kwargs['x_start'],label = None,drug_dose = model_kwargs['drug_dose'],control_feature = model_kwargs['control_feature'])
+-            else: 
+-                z_sem = self.encoder(model_kwargs['x_start'],label = model_kwargs['group'],drug_dose = model_kwargs['drug_dose'],control_feature = model_kwargs['control_feature'])
++                z_sem = self.encoder(model_kwargs['x_start'], label=None,
++                                     drug_dose=drug_dose,
++                                     cell_id=cell_id)
++            else:
++                z_sem = self.encoder(model_kwargs['x_start'], label=model_kwargs['group'],
++                                     drug_dose=drug_dose,
++                                     cell_id=cell_id)
+ 
+             h = self.input_layer(x)
+-            
+             h = self.mlp_blocks(x=h, emb=emb, z_sem=z_sem)
+             h = self.output_layer(h)
+         else:
+@@ -163,82 +246,91 @@ class MLPModel(nn.Module):
+             h = self.output_layer(h)
+         return h
+ 
+-    
++
+ class EncoderMLPModel(nn.Module):
+ 
+-    def __init__(self, input_size, hidden_sizes, num_classes=None, use_drug_structure=False, drug_dimension=1024,comb_num=1,output_size=60, dropout=0.1, use_fp16=False):
++    def __init__(self, input_size, hidden_sizes, num_classes=None, use_drug_structure=False,
++                 drug_dimension=1024, comb_num=1, output_size=60, dropout=0.1, use_fp16=False,
++                 n_cell_lines=None, cell_emb_dim=32):
+         super(EncoderMLPModel, self).__init__()
+         self.input_size = input_size
+         self.hidden_sizes = hidden_sizes
+         self.output_size = output_size
+         self.dtype = th.float16 if use_fp16 else th.float32
+         self.drug_dimension = drug_dimension
+-    
++        self.n_cell_lines = n_cell_lines
++
+         if num_classes is None:
+             l1 = 0
+-        else: 
++        else:
+             l1 = hidden_sizes
+         if use_drug_structure:
+             l2 = drug_dimension
+         else:
+             l2 = 0
+-        
+-        self.fc1 = nn.Linear(input_size+l1+l2, hidden_sizes)
++        if n_cell_lines is not None:
++            self.cell_emb = nn.Embedding(n_cell_lines, cell_emb_dim)
++            l3 = cell_emb_dim
++        else:
++            self.cell_emb = None
++            l3 = 0
++
++        self.fc1 = nn.Linear(input_size + l1 + l2 + l3, hidden_sizes)
+         self.bn1 = nn.BatchNorm1d(hidden_sizes)
+         self.bn2 = nn.BatchNorm1d(hidden_sizes)
+         self.fc2 = nn.Linear(hidden_sizes, hidden_sizes)
+         self.fc3 = nn.Linear(hidden_sizes, output_size)
+-       
++
+         self.label_embed = nn.Linear(1, hidden_sizes)
+-    
+-    def forward(self, x_start, label=None, drug_dose=None, control_feature = None):
+-        
++
++    def forward(self, x_start, label=None, drug_dose=None, cell_id=None):
++
+         if label is not None:
+             label_emb = self.label_embed(label)
+-            x_start = th.concat([x_start,label_emb],axis=1)
+-        
++            x_start = th.concat([x_start, label_emb], axis=1)
++
+         if drug_dose is not None:
+-            x_start = th.concat([control_feature,drug_dose],axis=1)
+-            
++            x_start = th.concat([x_start, drug_dose], axis=1)
++
++        if (self.cell_emb is not None) and (cell_id is not None):
++            cell_e = self.cell_emb(cell_id.long().view(-1))
++            x_start = th.concat([x_start, cell_e], axis=1)
++
+         h = x_start.type(self.dtype)
+         h = F.relu(self.bn1(self.fc1(h)))
+         h = F.relu(self.bn2(self.fc2(h)))
+         h = self.fc3(h)
+         return h
+-    
+ 
+-    
++
+ class EncoderMLPModel2(nn.Module):
+-    def __init__(self, input_size, hidden_sizes, num_classes=None, output_size=60, dropout=0.1, use_fp16=False):
++    def __init__(self, input_size, hidden_sizes, num_classes=None, output_size=60,
++                 dropout=0.1, use_fp16=False):
+         super(EncoderMLPModel2, self).__init__()
+         self.input_size = input_size
+         self.hidden_sizes = hidden_sizes
+         self.output_size = output_size
+         self.dropout = dropout
+         self.dtype = th.float16 if use_fp16 else th.float32
+-        
++
+         self.fc1 = nn.Linear(input_size, hidden_sizes)
+         self.bn1 = nn.BatchNorm1d(hidden_sizes)
+         self.fc2 = nn.Linear(hidden_sizes, hidden_sizes)
+         self.bn2 = nn.BatchNorm1d(hidden_sizes)
+         self.fc3 = nn.Linear(hidden_sizes, output_size)
+         self.dropout_layer = nn.Dropout(dropout)
+-        
+-        self.label_embed = nn.Linear(1, hidden_sizes)  
++
++        self.label_embed = nn.Linear(1, hidden_sizes)
+ 
+     def forward(self, x_start, label=None):
+         h = x_start.type(self.dtype)
+         h = F.relu(self.bn1(self.fc1(h)))
+-    
+ 
+         if label is not None:
+-            label = label.type(self.dtype) 
++            label = label.type(self.dtype)
+             label_emb = self.label_embed(label)
+-            
+-            h = h + label_emb  # Add label embedding as a residual connection
+-
++            h = h + label_emb
+ 
+         h = self.dropout_layer(h)
+         h = self.fc3(h)
+-       
+-        return h
+\ No newline at end of file
++        return h
+diff --git a/Squidiff/script_util.py b/Squidiff/script_util.py
+index fa9d241..897a784 100644
+--- a/Squidiff/script_util.py
++++ b/Squidiff/script_util.py
+@@ -57,6 +57,8 @@ def model_and_diffusion_defaults():
+         use_drug_structure=False,
+         drug_dimension=1024,
+         comb_num=1,
++        n_cell_lines=3,
++        cell_emb_dim=32,
+     )
+     res.update(diffusion_defaults())
+     return res
+@@ -90,6 +92,8 @@ def create_model_and_diffusion(
+     use_drug_structure,
+     drug_dimension,
+     comb_num,
++    n_cell_lines,
++    cell_emb_dim,
+ ):
+     model = create_model(
+         gene_size,
+@@ -105,6 +109,8 @@ def create_model_and_diffusion(
+         use_drug_structure = use_drug_structure,
+         drug_dimension = drug_dimension,
+         comb_num=comb_num,
++        n_cell_lines=n_cell_lines,
++        cell_emb_dim=cell_emb_dim,
+     )
+     diffusion = create_gaussian_diffusion(
+         steps=diffusion_steps,
+@@ -134,6 +140,8 @@ def create_model(
+     use_drug_structure = False,
+     drug_dimension = 1024,
+     comb_num=1,
++    n_cell_lines=None,
++    cell_emb_dim=32,
+ ):
+ 
+     return MLPModel(
+@@ -149,6 +157,8 @@ def create_model(
+         use_drug_structure = use_drug_structure,
+         drug_dimension = drug_dimension,
+         comb_num=comb_num,
++        n_cell_lines=n_cell_lines,
++        cell_emb_dim=cell_emb_dim,
+     )
+ 
+ 
+diff --git a/Squidiff/scrna_datasets.py b/Squidiff/scrna_datasets.py
+index b6386c2..aa12cdb 100644
+--- a/Squidiff/scrna_datasets.py
++++ b/Squidiff/scrna_datasets.py
+@@ -8,6 +8,12 @@ import numpy as np
+ from rdkit import Chem
+ from rdkit.Chem import AllChem
+ 
++# Fixed cell-line ordering so cell_id always means the SAME line across
++# train/test/ood and at inference. (Change A: cell-line context embedding.)
++CELL_LINE_ORDER = ['myeloid', 'oligodendrocyte', 'tumor']
++CELL_LINE_TO_ID = {name: i for i, name in enumerate(CELL_LINE_ORDER)}
++
++
+ def Drug_dose_encoder(drug_SMILES_list: list, dose_list: list, num_Bits=1024, comb_num=1):
+     """
+     adopted from PRnet @Author: Xiaoning Qi.
+@@ -36,19 +42,27 @@ def Drug_dose_encoder(drug_SMILES_list: list, dose_list: list, num_Bits=1024, co
+     return fcfp4_array 
+ 
+ class AnnDataDataset(Dataset):
+-    def __init__(self, adata, control_adata=None,use_drug_structure=False,comb_num=1):
++    def __init__(self, adata,use_drug_structure,comb_num):
+         self.use_drug_structure = use_drug_structure
++
++        # --- Change A: build a stable integer cell_id from cell_name ---
++        if 'cell_name' not in adata.obs.columns:
++            raise KeyError("adata.obs must contain 'cell_name' for cell-line embedding.")
++        cell_names = adata.obs['cell_name'].astype(str).values
++        missing = set(cell_names) - set(CELL_LINE_TO_ID.keys())
++        if missing:
++            raise ValueError(f"cell_name values not in CELL_LINE_ORDER: {missing}")
++        self.cell_id_tensor = torch.tensor(
++            [CELL_LINE_TO_ID[n] for n in cell_names], dtype=torch.long
++        )
++        # ---------------------------------------------------------------
++
+         if type(adata.X)==np.ndarray:
+             self.features = torch.tensor(adata.X, dtype=torch.float32)
+         else:
+             self.features = torch.tensor(adata.X.toarray(), dtype=torch.float32)
+         
+         if self.use_drug_structure:
+-            if type(control_adata.X)==np.ndarray:
+-                self.control_features = torch.tensor(control_adata.X, dtype=torch.float32)
+-            else:
+-                self.control_features = torch.tensor(control_adata.X.toarray(), dtype=torch.float32)
+-                
+             self.drug_type_list = adata.obs['SMILES'].to_list()
+             self.dose_list = adata.obs['dose'].to_list()
+             #self.encoded_obs_tensor = torch.tensor(adata.obs['Group'].copy().values, dtype=torch.float32)
+@@ -64,28 +78,22 @@ class AnnDataDataset(Dataset):
+     def __getitem__(self, idx):
+        
+         if self.use_drug_structure:
+-            return {'feature':self.features[idx], 'drug_dose':self.encode_drug_doses[idx], 'group': self.encoded_obs_tensor[idx],'control_feature':self.control_features[idx]}
++            return {'feature':self.features[idx], 'drug_dose':self.encode_drug_doses[idx], 'group': self.encoded_obs_tensor[idx], 'cell_id': self.cell_id_tensor[idx]}
+         else:
+-            return {'feature':self.features[idx], 'group': self.encoded_obs_tensor[idx]}
++            return {'feature':self.features[idx], 'group': self.encoded_obs_tensor[idx], 'cell_id': self.cell_id_tensor[idx]}
+             
+     
+ 
+-def prepared_data(data_dir=None,control_data_dir=None, batch_size=64,use_drug_structure=False,comb_num=1):
++def prepared_data(data_dir=None,control_data_dir=None,batch_size=64,use_drug_structure=False,comb_num=1):
+      
+-    
+     train_adata = sc.read_h5ad(data_dir)
+-    if use_drug_structure:
+-        control_adata = sc.read_h5ad(control_data_dir)
+-    else:
+-        control_adata = None
+     
+-    _data_dataset = AnnDataDataset(train_adata,control_adata,use_drug_structure,comb_num)
+-
+-
++    _data_dataset = AnnDataDataset(train_adata,use_drug_structure,comb_num)
++    
++    
+     dataloader = DataLoader(
+                 _data_dataset, 
+                 batch_size=batch_size,
+                 shuffle=True, 
+                 )
+-        
+-    return dataloader
+\ No newline at end of file
++    return dataloader
+diff --git a/Squidiff/train_util.py b/Squidiff/train_util.py
+index 8171081..30a4d46 100644
+--- a/Squidiff/train_util.py
++++ b/Squidiff/train_util.py
+@@ -228,13 +228,13 @@ class TrainLoop:
+                 micro_cond = {
+                     'group': batch['group'][i : i + self.microbatch],
+                     'drug_dose': batch['drug_dose'][i : i + self.microbatch].to(dist_util.dev()),
+-                    'control_feature':batch['control_feature'].to(dist_util.dev()),
++                    'cell_id': batch['cell_id'][i : i + self.microbatch].to(dist_util.dev()),
+                 }
+             else:
+                 micro_cond = {
+                     'group': batch['group'][i : i + self.microbatch],
+                     'drug_dose':None,
+-                    'control_feature':None
++                    'cell_id': batch['cell_id'][i : i + self.microbatch].to(dist_util.dev()),
+                 }
+             
+             last_batch = (i + self.microbatch) >= batch['feature'].shape[0]
+diff --git a/sample_squidiff.py b/sample_squidiff.py
+index 16a1ac7..29463e8 100644
+--- a/sample_squidiff.py
++++ b/sample_squidiff.py
+@@ -21,8 +21,8 @@ from Squidiff.resample import create_named_schedule_sampler
+ from sklearn.metrics import r2_score
+ import scipy
+ class sampler:
+-    def __init__(self,model_path,gene_size,output_dim,use_drug_structure):
+-        args = self.parse_args(model_path,gene_size,output_dim,use_drug_structure)
++    def __init__(self,model_path,gene_size,output_dim,use_drug_structure,n_cell_lines=14,cell_emb_dim=32):
++        args = self.parse_args(model_path,gene_size,output_dim,use_drug_structure,n_cell_lines,cell_emb_dim)
+         print("load model and diffusion...")
+ 
+         model, diffusion = create_model_and_diffusion(
+@@ -71,7 +71,7 @@ class sampler:
+         'T': T,
+     }
+ 
+-    def parse_args(self,model_path,gene_size,output_dim,use_drug_structure):
++    def parse_args(self,model_path,gene_size,output_dim,use_drug_structure,n_cell_lines=14,cell_emb_dim=32):
+         """Parse command-line arguments and update with default values."""
+         # Define default arguments
+         default_args = {}
+@@ -101,7 +101,9 @@ class sampler:
+             'model_path': model_path,
+             'use_drug_structure':use_drug_structure,
+             'comb_num':1,
+-            'drug_dimension':1024
++            'drug_dimension':1024,
++            'n_cell_lines':n_cell_lines,
++            'cell_emb_dim':cell_emb_dim
+         }
+         default_args.update(updated_args)
+ 
+diff --git a/train_squidiff.py b/train_squidiff.py
+index 76ce3c9..aab87dc 100644
+--- a/train_squidiff.py
++++ b/train_squidiff.py
+@@ -52,6 +52,7 @@ def load_state_dict(path, **kwargs):
+ def run_training(args):
+         
+     logger.configure(dir=args['logger_path'])
++    dist_util.setup_dist()
+     logger.log("*********creating model and diffusion**********")
+     model, diffusion = create_model_and_diffusion(
+         **args_to_dict(args, model_and_diffusion_defaults().keys())

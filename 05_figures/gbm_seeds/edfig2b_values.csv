@@ -1,0 +1,25 @@
+panel,n_genes,cell_type,compound,mean,min,max
+Prediction of held-out compounds,200,Tumour cells,panobinostat,0.821647,0.755719,0.835729
+Prediction of held-out compounds,200,Tumour cells,RO4929097,0.878334,0.796954,0.891025
+Prediction of held-out compounds,200,Tumour cells,tazemetostat,0.785336,0.702830,0.801425
+Prediction of held-out compounds,200,Tumour cells,ispinesib,0.846006,0.767551,0.860455
+Prediction of held-out compounds,200,Tumour cells,ANA-12,0.837597,0.747011,0.851717
+Vehicle reconstruction,200,Tumour cells,vehicle reconstruction,0.979895,0.888115,0.990914
+Prediction of held-out compounds,200,Oligodendrocytes,panobinostat,0.887685,0.881306,0.892423
+Prediction of held-out compounds,200,Oligodendrocytes,RO4929097,0.959532,0.957083,0.963266
+Prediction of held-out compounds,200,Oligodendrocytes,tazemetostat,0.938761,0.937273,0.942234
+Prediction of held-out compounds,200,Oligodendrocytes,ispinesib,0.940561,0.938639,0.942799
+Prediction of held-out compounds,200,Oligodendrocytes,ANA-12,0.953435,0.948918,0.956035
+Vehicle reconstruction,200,Oligodendrocytes,vehicle reconstruction,0.995692,0.993824,0.996356
+Prediction of held-out compounds,2000,Tumour cells,panobinostat,0.417595,0.409683,0.422331
+Prediction of held-out compounds,2000,Tumour cells,RO4929097,0.370509,0.365237,0.376251
+Prediction of held-out compounds,2000,Tumour cells,tazemetostat,0.354425,0.346178,0.360239
+Prediction of held-out compounds,2000,Tumour cells,ispinesib,0.406759,0.402345,0.411725
+Prediction of held-out compounds,2000,Tumour cells,ANA-12,0.401519,0.397347,0.407498
+Vehicle reconstruction,2000,Tumour cells,vehicle reconstruction,0.433322,0.427559,0.440506
+Prediction of held-out compounds,2000,Oligodendrocytes,panobinostat,0.440972,0.428249,0.447888
+Prediction of held-out compounds,2000,Oligodendrocytes,RO4929097,0.441184,0.427838,0.449844
+Prediction of held-out compounds,2000,Oligodendrocytes,tazemetostat,0.444777,0.431223,0.453158
+Prediction of held-out compounds,2000,Oligodendrocytes,ispinesib,0.468541,0.454692,0.478738
+Prediction of held-out compounds,2000,Oligodendrocytes,ANA-12,0.473564,0.458333,0.483289
+Vehicle reconstruction,2000,Oligodendrocytes,vehicle reconstruction,0.515101,0.501801,0.524254

@@ -1,0 +1,41 @@
+n_genes,cell_type,quantity,mean,min,max,check
+100,Tumour cells,reconstruction,0.976175,0.975698,0.977169,pass
+100,Tumour cells,margin,0.063889,0.059567,0.067851,pass
+100,Oligodendrocytes,reconstruction,0.998501,0.998444,0.998610,pass
+100,Oligodendrocytes,margin,0.012027,0.011608,0.012507,pass
+200,Tumour cells,reconstruction,0.986107,0.985327,0.986696,pass
+200,Tumour cells,margin,0.131076,0.122567,0.136951,pass
+200,Oligodendrocytes,reconstruction,0.996505,0.995505,0.997111,pass
+200,Oligodendrocytes,margin,0.009307,0.006169,0.011349,pass
+300,Tumour cells,reconstruction,0.576534,0.517674,0.652684,fail
+300,Tumour cells,margin,0.024116,-0.055581,0.083787,fail
+300,Oligodendrocytes,reconstruction,0.845070,0.817006,0.864838,fail
+300,Oligodendrocytes,margin,-0.074578,-0.110146,-0.020484,fail
+400,Tumour cells,reconstruction,0.382512,0.365254,0.428492,fail
+400,Tumour cells,margin,-0.285807,-0.342844,-0.220523,fail
+400,Oligodendrocytes,reconstruction,0.647176,0.613274,0.693409,fail
+400,Oligodendrocytes,margin,-0.157095,-0.190071,-0.121038,fail
+500,Tumour cells,reconstruction,0.721513,0.670825,0.789527,mixed
+500,Tumour cells,margin,0.139117,0.100935,0.173059,mixed
+500,Oligodendrocytes,reconstruction,0.819909,0.792328,0.857197,mixed
+500,Oligodendrocytes,margin,-0.094893,-0.143589,-0.041923,mixed
+600,Tumour cells,reconstruction,0.744351,0.697545,0.790438,mixed
+600,Tumour cells,margin,0.066112,-0.014734,0.150735,mixed
+600,Oligodendrocytes,reconstruction,0.841165,0.803188,0.865314,mixed
+600,Oligodendrocytes,margin,-0.038829,-0.067545,-0.011046,mixed
+700,Tumour cells,reconstruction,0.876251,0.861632,0.897583,pass
+700,Tumour cells,margin,0.119987,0.077983,0.221886,pass
+700,Oligodendrocytes,reconstruction,0.934179,0.926308,0.943559,pass
+700,Oligodendrocytes,margin,0.030015,0.016490,0.041800,pass
+800,Tumour cells,reconstruction,0.894134,0.884504,0.912912,pass
+800,Tumour cells,margin,0.230678,0.212113,0.245200,pass
+800,Oligodendrocytes,reconstruction,0.940629,0.936430,0.945630,pass
+800,Oligodendrocytes,margin,0.058090,0.052438,0.066253,pass
+900,Tumour cells,reconstruction,0.778974,0.769664,0.789927,fail
+900,Tumour cells,margin,-0.244668,-0.281319,-0.194041,fail
+900,Oligodendrocytes,reconstruction,0.450099,0.435062,0.463863,fail
+900,Oligodendrocytes,margin,-1.065318,-1.097761,-1.031077,fail
+1000,Tumour cells,reconstruction,-0.006045,-0.029534,0.027170,fail
+1000,Tumour cells,margin,-0.397858,-0.601527,-0.222047,fail
+1000,Oligodendrocytes,reconstruction,-0.010790,-0.040064,0.052732,fail
+1000,Oligodendrocytes,margin,-0.689864,-0.798190,-0.440218,fail

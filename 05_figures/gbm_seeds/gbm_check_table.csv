@@ -1,0 +1,8 @@
+model,arm,training_seed,sampler_seed,reconstruction_tumour,reconstruction_oligodendrocyte,published_protocol_tumour,published_protocol_oligodendrocyte,model_md5,node
+emb_seed0,emb,0,42,0.9907,0.9962,0.8401,0.9357,f75ba0e562f0cfea5dd3821dda9ed226,cn274
+emb_seed1,emb,1,42,0.9853,0.9967,0.8390,0.9431,97ab2136bd3f6365646f9ecb094475e1,cn274
+emb_seed2,emb,2,42,0.9902,0.9961,0.8495,0.9427,5a41b3a075d993a71cb0dc96ef45b8ba,cn274
+noemb_seed0,noemb,0,42,0.9879,0.9963,0.8382,0.9300,e19797d0541293f41adc10913851ca97,cn274
+noemb_seed1,noemb,1,42,0.9902,0.9963,0.8368,0.9394,30ee6c95fb9633332986ec0d0738e286,cn274
+noemb_seed2,noemb,2,42,0.9898,0.9964,0.8425,0.9404,662969cad2d0881ddece9e01a5f224f9,cn274
+june_model,emb,,42,0.8716,0.9961,0.7343,0.9346,f7695c845ddc3ea883980c00026f1102,cn274
