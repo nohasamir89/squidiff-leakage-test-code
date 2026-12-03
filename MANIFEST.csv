@@ -1334,3 +1334,7 @@ prereg/PREREG_step29_fold_sensitivity.md,PREREG_step29_fold_sensitivity.md,23084
 05_figures/gbm_seeds/run_gbm_seeds.sh,figures/gbm_seeds/run_gbm_seeds.sh,2059,c17142bbd86f2e3e885e318584a2fce12f3d3da4def3599f5430a0a32feb5b48,tracked,4baa8cb 2026-12-03
 05_figures/gbm_seeds/run_gbm_sweep_seeds.sh,figures/gbm_seeds/run_gbm_sweep_seeds.sh,2261,4f55b8b5420681a870c90e862f34b917883fb72cbd17fedf5a56db49168af000,tracked,4baa8cb 2026-12-03
 05_figures/gbm_seeds/Squidiff_gbm_changes.patch,figures/gbm_seeds/Squidiff_gbm_changes.patch,23156,8268070c4ba6928bfb2a50a9f8f6713e6721935cdfdcd7fd2d96a994333ee3ee,tracked,4baa8cb 2026-12-03
+LICENSE,LICENSE,1570,455dd12f78ad76cd7186db01c09f3738f98797d248b3f05a02063289d20297c6,package only (added 2026-12-03),
+LICENSE_Squidiff.txt,LICENSE_Squidiff.txt,1753,3489202b96d503bd34b733eed4e7f58ed8614d1f0c2f1fceee08b2f4276df54d,package only (added 2026-12-03),
+NOTICE.md,NOTICE.md,1477,f6c6a47777a02af244a4839b2e627ccf86356551b21c10a1c31e3e1eeaa2c320,package only (added 2026-12-03),
+CITATION.cff,CITATION.cff,1582,f788a9f9d910735ebb5cfe1b89867fa162949c40f5b2dff65e6bcc3f5335538f,package only (added 2026-12-03),

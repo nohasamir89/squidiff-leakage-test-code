@@ -63,3 +63,17 @@ their original location.
 
 Edit in place here and send the folder (or a diff) back; `MANIFEST.csv` gives the original path of every file,
 so each change can be applied to the repository at the tag and committed with its provenance intact.
+
+## Licence and citation
+
+The package is released under the BSD 3-Clause License (`LICENSE`). The parts that come from the Squidiff code of
+He et al. keep that project's BSD 3-Clause licence, reproduced in `LICENSE_Squidiff.txt`; `NOTICE.md` says which
+files these are. `CITATION.cff` gives the authors and how to cite the package.
+
+## State archived with the manuscript (tag `manuscript-v4`)
+
+The first paragraph of this file describes the build of 22 October 2026 (tag `manuscript-v3` of the research
+repository). Files added or replaced after that build were copied in one by one with a helper that checks each
+file's sha256; `MANIFEST.csv` lists every file with the research-repository commit it comes from. Later additions
+are in `05_figures/` (`ed5_contexts`, `ed6_cells`, `fig1e_cells`, `fig5a_heatmap`, `video_steps`, `gbm_seeds`;
+each folder has its own README). The tag `manuscript-v4` marks the state that matches the submitted manuscript.

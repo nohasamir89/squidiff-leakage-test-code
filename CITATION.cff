@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or these records, please cite this package."
+type: software
+title: "Code and records for: Rewiring a generative perturbation model improves realism but does not recover the compound"
+authors:
+  - family-names: "Ismail"
+    given-names: "Noha Samir"
+    affiliation: "Division of Science, New York University Abu Dhabi, Abu Dhabi, United Arab Emirates; Center for Genomics and Systems Biology (CGSB), New York University Research Institute, New York University Abu Dhabi, Abu Dhabi, United Arab Emirates; Department of Biology, New York University, New York, NY, USA"
+  - family-names: "Rashed"
+    given-names: "Essam A."
+    affiliation: "Graduate School of Information Science, University of Hyogo, Kobe 650-0047, Japan; Advanced Medical Engineering Research Institute, University of Hyogo, Himeji 670-0836, Japan"
+  - family-names: "Salehi-Ashtiani"
+    given-names: "Kourosh"
+    affiliation: "Division of Science, New York University Abu Dhabi, Abu Dhabi, United Arab Emirates; Center for Genomics and Systems Biology (CGSB), New York University Research Institute, New York University Abu Dhabi, Abu Dhabi, United Arab Emirates"
+repository-code: "https://github.com/nohasamir89/squidiff-leakage-test-code"
+license: BSD-3-Clause
+version: "manuscript-v4"
+date-released: "2026-12-03"
+abstract: "Code for data preparation, training, sampling, scoring, figures and supplementary tables, the analysis plan of each analysis, the result records, and a manifest with the checksum of every file, for the manuscript named in the title."
