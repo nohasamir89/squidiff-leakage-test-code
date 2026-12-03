@@ -1,7 +1,7 @@
 # PREREG — Step 15d: external validation of the Tahoe predictions (sensitivity labels, drug targets, tumour proteomes)
 
 Written 2026-10-05, after Steps 15b/15c (`step15_findings.md`, `step15c_findings.md`) and the coverage inventory with
-roadmap steps 1–3 (`claude/coverage_inventory_abc.md`; commits ea7acf0, e6cbd2c, d9120cd), and before any number of
+roadmap steps 1–3 (project note `coverage_inventory_abc.md`; commits ea7acf0, e6cbd2c, d9120cd), and before any number of
 this step exists. No training; every prediction is a Step 15b array already scored and hash-pinned. This document is
 committed before any of the three scripts of section 9 runs; nothing in it is edited after results exist (pre-run
 corrections, if any, are dated paragraphs inside a section, never a new section).

@@ -4,7 +4,7 @@
 #          manuscript ("The discrimination score measures alignment with the
 #          plate rather than recognition of the compound") as a vector figure
 #          (PDF) and a 600-dpi PNG. It replaces a BioRender draft whose panel b
-#          labels were wrong and which could not be corrected (no AI credits).
+#          labels were wrong and which could not be corrected.
 # Logic:   three panels, read left to right, matching the four analyses of the
 #          section.
 #            a  Cross-plate comparison (the published score): five culture

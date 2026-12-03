@@ -42,8 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN = HERE if os.path.isfile(os.path.join(HERE, 'video_steps_base.npz')) else os.path.join(HERE, 'in')
 # typeface of the figures (Liberation Sans): the assembled-figures folder if it is there; otherwise matplotlib's
 # default sans-serif is used and the picture is the same apart from the letter shapes
-FONT_DIRS = ['/home/claude/figs_build/final_test/research/figures/assembled_figures/fonts',
-             os.path.join(HERE, '..', 'assembled_figures', 'fonts')]
+FONT_DIRS = [os.path.join(HERE, '..', 'assembled_figures', 'fonts')]
 MD5 = {'video_steps_base.npz': '4480dc0c207bfa4840e7fefcdbd75c90', 'video_steps_base.json': '98fc763ce3f1aba1b4b9445482d42c05',
        'video_steps_recipe.npz': 'fd93550f31dbe7c1b6d5f772ffaa553d', 'video_steps_recipe.json': '84b2ab6c384ebc2bfb57adcf6f2abda3'}
 ARMS = (('base', 'Original model', '#b23a48', 'diffusion sampler, 1,000 steps'),

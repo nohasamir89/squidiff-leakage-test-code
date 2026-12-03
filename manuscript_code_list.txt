@@ -477,3 +477,4 @@ figures/gbm_seeds/run_gbm_check.sh
 figures/gbm_seeds/run_gbm_seeds.sh
 figures/gbm_seeds/run_gbm_sweep_seeds.sh
 figures/gbm_seeds/Squidiff_gbm_changes.patch
+PREREG_step15d_tahoe_validation.md
